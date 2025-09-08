@@ -4,7 +4,7 @@ Feature: Split PO files into JSON files.
     Given an empty directory
 
   Scenario: Bail for invalid source file or directory
-    When I try `wp i18n make-json foo`
+    When I try `fp i18n make-json foo`
     Then STDERR should contain:
       """
       Error: Source file or directory does not exist.
@@ -20,7 +20,7 @@ Feature: Split PO files into JSON files.
       msgid ""
       msgstr ""
       "Project-Id-Version: Foo Plugin\n"
-      "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/foo-plugin\n"
+      "Report-Msgid-Bugs-To: https://finpress.org/support/plugin/foo-plugin\n"
       "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
       "Language-Team: LANGUAGE <LL@li.org>\n"
       "Language: de_DE\n"
@@ -37,7 +37,7 @@ Feature: Split PO files into JSON files.
       msgstr "Foo Plugin"
       """
 
-    When I run `wp i18n make-json foo-plugin`
+    When I run `fp i18n make-json foo-plugin`
     Then STDOUT should contain:
       """
       Success: Created 1 file.
@@ -54,7 +54,7 @@ Feature: Split PO files into JSON files.
       msgid ""
       msgstr ""
       "Project-Id-Version: Foo Plugin\n"
-      "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/foo-plugin\n"
+      "Report-Msgid-Bugs-To: https://finpress.org/support/plugin/foo-plugin\n"
       "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
       "Language-Team: LANGUAGE <LL@li.org>\n"
       "Language: de_DE\n"
@@ -71,7 +71,7 @@ Feature: Split PO files into JSON files.
       msgstr "Foo Plugin"
       """
 
-    When I run `wp i18n make-json foo-plugin result`
+    When I run `fp i18n make-json foo-plugin result`
     Then STDOUT should contain:
       """
       Success: Created 1 file.
@@ -88,7 +88,7 @@ Feature: Split PO files into JSON files.
       msgid ""
       msgstr ""
       "Project-Id-Version: Foo Plugin\n"
-      "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/foo-plugin\n"
+      "Report-Msgid-Bugs-To: https://finpress.org/support/plugin/foo-plugin\n"
       "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
       "Language-Team: LANGUAGE <LL@li.org>\n"
       "Language: de_DE\n"
@@ -105,7 +105,7 @@ Feature: Split PO files into JSON files.
       msgstr "Foo Plugin"
       """
 
-    When I run `wp i18n make-json foo-plugin`
+    When I run `fp i18n make-json foo-plugin`
     Then STDOUT should contain:
       """
       Success: Created 1 file.
@@ -117,7 +117,7 @@ Feature: Split PO files into JSON files.
       """
     And the foo-plugin/foo-plugin-de_DE-56746e49c6485323d16a717754b7447e.json file should contain:
       """
-      "generator":"WP-CLI
+      "generator":"FP-CLI
       """
     And the foo-plugin/foo-plugin-de_DE-56746e49c6485323d16a717754b7447e.json file should contain:
       """
@@ -133,7 +133,7 @@ Feature: Split PO files into JSON files.
       msgid ""
       msgstr ""
       "Project-Id-Version: Foo Plugin\n"
-      "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/foo-plugin\n"
+      "Report-Msgid-Bugs-To: https://finpress.org/support/plugin/foo-plugin\n"
       "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
       "Language-Team: LANGUAGE <LL@li.org>\n"
       "Language: de_DE\n"
@@ -150,7 +150,7 @@ Feature: Split PO files into JSON files.
       msgstr "Foo Plugin"
       """
 
-    When I run `wp i18n make-json foo-plugin`
+    When I run `fp i18n make-json foo-plugin`
     Then STDOUT should contain:
       """
       Success: Created 1 file.
@@ -174,7 +174,7 @@ Feature: Split PO files into JSON files.
       msgid ""
       msgstr ""
       "Project-Id-Version: Foo Plugin\n"
-      "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/foo-plugin\n"
+      "Report-Msgid-Bugs-To: https://finpress.org/support/plugin/foo-plugin\n"
       "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
       "Language-Team: LANGUAGE <LL@li.org>\n"
       "Language: de_DE\n"
@@ -191,7 +191,7 @@ Feature: Split PO files into JSON files.
       msgstr "Foo Plugin"
       """
 
-    When I run `wp i18n make-json foo-plugin`
+    When I run `fp i18n make-json foo-plugin`
     Then STDOUT should contain:
       """
       Success: Created 1 file.
@@ -211,7 +211,7 @@ Feature: Split PO files into JSON files.
       msgid ""
       msgstr ""
       "Project-Id-Version: Foo Plugin\n"
-      "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/foo-plugin\n"
+      "Report-Msgid-Bugs-To: https://finpress.org/support/plugin/foo-plugin\n"
       "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
       "Language-Team: LANGUAGE <LL@li.org>\n"
       "Language: de_DE\n"
@@ -228,7 +228,7 @@ Feature: Split PO files into JSON files.
       msgstr "Foo Plugin"
       """
 
-    When I run `wp i18n make-json foo-plugin`
+    When I run `fp i18n make-json foo-plugin`
     Then STDOUT should contain:
       """
       Success: Created 1 file.
@@ -248,7 +248,7 @@ Feature: Split PO files into JSON files.
       msgid ""
       msgstr ""
       "Project-Id-Version: Foo Plugin\n"
-      "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/foo-plugin\n"
+      "Report-Msgid-Bugs-To: https://finpress.org/support/plugin/foo-plugin\n"
       "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
       "Language-Team: LANGUAGE <LL@li.org>\n"
       "Language: de_DE\n"
@@ -278,7 +278,7 @@ Feature: Split PO files into JSON files.
       msgstr "D"
       """
 
-    When I run `wp i18n make-json foo-plugin`
+    When I run `fp i18n make-json foo-plugin`
     Then STDOUT should contain:
       """
       Success: Created 2 files.
@@ -347,7 +347,7 @@ Feature: Split PO files into JSON files.
       msgid ""
       msgstr ""
       "Project-Id-Version: Foo Plugin\n"
-      "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/foo-plugin\n"
+      "Report-Msgid-Bugs-To: https://finpress.org/support/plugin/foo-plugin\n"
       "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
       "Language-Team: LANGUAGE <LL@li.org>\n"
       "Language: de_DE\n"
@@ -377,7 +377,7 @@ Feature: Split PO files into JSON files.
       msgstr "D"
       """
 
-    When I run `wp i18n make-json foo-plugin --no-purge`
+    When I run `fp i18n make-json foo-plugin --no-purge`
     Then STDOUT should contain:
       """
       Success: Created 2 files.
@@ -446,7 +446,7 @@ Feature: Split PO files into JSON files.
       msgid ""
       msgstr ""
       "Project-Id-Version: Foo Plugin\n"
-      "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/foo-plugin\n"
+      "Report-Msgid-Bugs-To: https://finpress.org/support/plugin/foo-plugin\n"
       "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
       "Language-Team: LANGUAGE <LL@li.org>\n"
       "Language: de_DE\n"
@@ -476,7 +476,7 @@ Feature: Split PO files into JSON files.
       msgstr "D"
       """
 
-    When I run `wp i18n make-json foo-plugin`
+    When I run `fp i18n make-json foo-plugin`
     Then STDOUT should contain:
       """
       Success: Created 2 files.
@@ -495,7 +495,7 @@ Feature: Split PO files into JSON files.
       msgid ""
       msgstr ""
       "Project-Id-Version: Foo Plugin\n"
-      "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/foo-plugin\n"
+      "Report-Msgid-Bugs-To: https://finpress.org/support/plugin/foo-plugin\n"
       "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
       "Language-Team: LANGUAGE <LL@li.org>\n"
       "Language: de_DE\n"
@@ -525,7 +525,7 @@ Feature: Split PO files into JSON files.
       msgstr "D"
       """
 
-    When I run `wp i18n make-json foo-plugin --no-update-mo-files`
+    When I run `fp i18n make-json foo-plugin --no-update-mo-files`
     Then STDOUT should contain:
       """
       Success: Created 2 files.
@@ -544,7 +544,7 @@ Feature: Split PO files into JSON files.
       msgid ""
       msgstr ""
       "Project-Id-Version: Foo Plugin\n"
-      "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/foo-plugin\n"
+      "Report-Msgid-Bugs-To: https://finpress.org/support/plugin/foo-plugin\n"
       "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
       "Language-Team: LANGUAGE <LL@li.org>\n"
       "Language: de_DE\n"
@@ -562,7 +562,7 @@ Feature: Split PO files into JSON files.
       msgstr "Foo Plugin (DE)"
       """
 
-    When I run `wp i18n make-json foo-plugin`
+    When I run `fp i18n make-json foo-plugin`
     Then STDOUT should contain:
       """
       Success: Created 1 file.
@@ -586,7 +586,7 @@ Feature: Split PO files into JSON files.
       msgid ""
       msgstr ""
       "Project-Id-Version: Foo Plugin\n"
-      "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/foo-plugin\n"
+      "Report-Msgid-Bugs-To: https://finpress.org/support/plugin/foo-plugin\n"
       "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
       "Language-Team: LANGUAGE <LL@li.org>\n"
       "Language: de_DE\n"
@@ -603,7 +603,7 @@ Feature: Split PO files into JSON files.
       msgstr "Foo Plugin"
       """
 
-    When I run `wp i18n make-json foo-plugin --pretty-print`
+    When I run `fp i18n make-json foo-plugin --pretty-print`
     Then STDOUT should contain:
       """
       Success: Created 1 file.
@@ -635,7 +635,7 @@ Feature: Split PO files into JSON files.
       msgid ""
       msgstr ""
       "Project-Id-Version: Foo Plugin\n"
-      "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/foo-plugin\n"
+      "Report-Msgid-Bugs-To: https://finpress.org/support/plugin/foo-plugin\n"
       "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
       "Language-Team: LANGUAGE <LL@li.org>\n"
       "Language: invalid\n"
@@ -652,7 +652,7 @@ Feature: Split PO files into JSON files.
       msgstr "Foo Plugin"
       """
 
-    When I run `wp i18n make-json foo-plugin`
+    When I run `fp i18n make-json foo-plugin`
     Then STDOUT should contain:
       """
       Success: Created 1 file.
@@ -680,7 +680,7 @@ Feature: Split PO files into JSON files.
       msgid ""
       msgstr ""
       "Project-Id-Version: Foo Plugin\n"
-      "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/foo-plugin\n"
+      "Report-Msgid-Bugs-To: https://finpress.org/support/plugin/foo-plugin\n"
       "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
       "Language-Team: LANGUAGE <LL@li.org>\n"
       "Language: de_DE\n"
@@ -697,7 +697,7 @@ Feature: Split PO files into JSON files.
       msgstr "Titel"
       """
 
-    When I run `wp i18n make-json languages --use-map=build/map.json` from 'foo-plugin'
+    When I run `fp i18n make-json languages --use-map=build/map.json` from 'foo-plugin'
     Then STDOUT should contain:
       """
       Success: Created 1 file.
@@ -731,7 +731,7 @@ Feature: Split PO files into JSON files.
       msgid ""
       msgstr ""
       "Project-Id-Version: Foo Plugin\n"
-      "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/foo-plugin\n"
+      "Report-Msgid-Bugs-To: https://finpress.org/support/plugin/foo-plugin\n"
       "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
       "Language-Team: LANGUAGE <LL@li.org>\n"
       "Language: de_DE\n"
@@ -748,7 +748,7 @@ Feature: Split PO files into JSON files.
       msgstr "Titel"
       """
 
-    When I run `wp i18n make-json languages '--use-map=["build/map1.json","build/map2.json"]'` from 'foo-plugin'
+    When I run `fp i18n make-json languages '--use-map=["build/map1.json","build/map2.json"]'` from 'foo-plugin'
     Then STDOUT should contain:
       """
       Success: Created 2 files.
@@ -780,7 +780,7 @@ Feature: Split PO files into JSON files.
       msgid ""
       msgstr ""
       "Project-Id-Version: Foo Plugin\n"
-      "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/foo-plugin\n"
+      "Report-Msgid-Bugs-To: https://finpress.org/support/plugin/foo-plugin\n"
       "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
       "Language-Team: LANGUAGE <LL@li.org>\n"
       "Language: de_DE\n"
@@ -797,7 +797,7 @@ Feature: Split PO files into JSON files.
       msgstr "Text"
       """
 
-    When I try `wp i18n make-json languages --use-map=build/map.json` from 'foo-plugin'
+    When I try `fp i18n make-json languages --use-map=build/map.json` from 'foo-plugin'
     Then STDOUT should contain:
       """
       Success: Created 0 files.
@@ -807,7 +807,7 @@ Feature: Split PO files into JSON files.
   Scenario: Should ignore nonexistant files given as map
     Given an empty foo-plugin directory
 
-    When I try `wp i18n make-json foo-plugin --use-map=build/map.json`
+    When I try `fp i18n make-json foo-plugin --use-map=build/map.json`
     Then STDERR should contain:
       """
       Map file build/map.json does not exist
@@ -824,7 +824,7 @@ Feature: Split PO files into JSON files.
       true
       """
 
-    When I try `wp i18n make-json foo-plugin --use-map=foo-plugin/invalid.json`
+    When I try `fp i18n make-json foo-plugin --use-map=foo-plugin/invalid.json`
     Then STDERR should contain:
       """
       Map file foo-plugin/invalid.json invalid
@@ -840,7 +840,7 @@ Feature: Split PO files into JSON files.
       msgid ""
       msgstr ""
       "Project-Id-Version: Foo Plugin\n"
-      "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/foo-plugin\n"
+      "Report-Msgid-Bugs-To: https://finpress.org/support/plugin/foo-plugin\n"
       "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
       "Language-Team: LANGUAGE <LL@li.org>\n"
       "Language: de_DE\n"
@@ -857,7 +857,7 @@ Feature: Split PO files into JSON files.
       msgstr "Titel"
       """
 
-    When I run `wp i18n make-json languages '--use-map={"src/index.js": "build/index.js"}'` from 'foo-plugin'
+    When I run `fp i18n make-json languages '--use-map={"src/index.js": "build/index.js"}'` from 'foo-plugin'
     Then STDOUT should contain:
       """
       Success: Created 1 file.
@@ -885,7 +885,7 @@ Feature: Split PO files into JSON files.
       msgid ""
       msgstr ""
       "Project-Id-Version: Foo Plugin\n"
-      "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/foo-plugin\n"
+      "Report-Msgid-Bugs-To: https://finpress.org/support/plugin/foo-plugin\n"
       "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
       "Language-Team: LANGUAGE <LL@li.org>\n"
       "Language: de_DE\n"
@@ -902,7 +902,7 @@ Feature: Split PO files into JSON files.
       msgstr "Titel"
       """
 
-    When I run `wp i18n make-json languages '--use-map=[{"src/index.js": "build/index.js"},"build/map.json"]'` from 'foo-plugin'
+    When I run `fp i18n make-json languages '--use-map=[{"src/index.js": "build/index.js"},"build/map.json"]'` from 'foo-plugin'
     Then STDOUT should contain:
       """
       Success: Created 2 files.
@@ -926,7 +926,7 @@ Feature: Split PO files into JSON files.
       msgid ""
       msgstr ""
       "Project-Id-Version: Foo Plugin\n"
-      "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/foo-plugin\n"
+      "Report-Msgid-Bugs-To: https://finpress.org/support/plugin/foo-plugin\n"
       "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
       "Language-Team: LANGUAGE <LL@li.org>\n"
       "Language: de_DE\n"
@@ -943,7 +943,7 @@ Feature: Split PO files into JSON files.
       msgstr "Foo Theme"
       """
 
-    When I run `wp i18n make-json foo-theme`
+    When I run `fp i18n make-json foo-theme`
     Then STDOUT should contain:
       """
       Success: Created 1 file.
@@ -960,7 +960,7 @@ Feature: Split PO files into JSON files.
       msgid ""
       msgstr ""
       "Project-Id-Version: Foo Plugin\n"
-      "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/foo-plugin\n"
+      "Report-Msgid-Bugs-To: https://finpress.org/support/plugin/foo-plugin\n"
       "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
       "Language-Team: LANGUAGE <LL@li.org>\n"
       "Language: de_DE\n"
@@ -977,7 +977,7 @@ Feature: Split PO files into JSON files.
       msgstr "Foo Theme"
       """
 
-    When I run `wp i18n make-json foo-theme --domain=my-custom-domain`
+    When I run `fp i18n make-json foo-theme --domain=my-custom-domain`
     Then STDOUT should contain:
       """
       Success: Created 1 file.
@@ -994,7 +994,7 @@ Feature: Split PO files into JSON files.
       msgid ""
       msgstr ""
       "Project-Id-Version: Foo Plugin\n"
-      "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/foo-plugin\n"
+      "Report-Msgid-Bugs-To: https://finpress.org/support/plugin/foo-plugin\n"
       "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
       "Language-Team: LANGUAGE <LL@li.org>\n"
       "Language: de_DE\n"
@@ -1023,7 +1023,7 @@ Feature: Split PO files into JSON files.
       msgstr "Foo Theme"
       """
 
-    When I run `wp i18n make-json foo-theme`
+    When I run `fp i18n make-json foo-theme`
     Then STDOUT should contain:
       """
       Success: Created 2 files.
@@ -1041,7 +1041,7 @@ Feature: Split PO files into JSON files.
       msgid ""
       msgstr ""
       "Project-Id-Version: Foo Plugin\n"
-      "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/foo-plugin\n"
+      "Report-Msgid-Bugs-To: https://finpress.org/support/plugin/foo-plugin\n"
       "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
       "Language-Team: LANGUAGE <LL@li.org>\n"
       "Language: de_DE\n"
@@ -1066,7 +1066,7 @@ Feature: Split PO files into JSON files.
       msgstr "Foo Theme"
       """
 
-    When I run `wp i18n make-json foo-theme --extensions=ts,tag`
+    When I run `fp i18n make-json foo-theme --extensions=ts,tag`
     Then STDOUT should contain:
       """
       Success: Created 3 files.
@@ -1085,7 +1085,7 @@ Feature: Split PO files into JSON files.
       msgid ""
       msgstr ""
       "Project-Id-Version: Foo Plugin\n"
-      "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/foo-plugin\n"
+      "Report-Msgid-Bugs-To: https://finpress.org/support/plugin/foo-plugin\n"
       "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
       "Language-Team: LANGUAGE <LL@li.org>\n"
       "Language: de_DE\n"
@@ -1110,7 +1110,7 @@ Feature: Split PO files into JSON files.
       msgstr "Foo Theme"
       """
 
-    When I run `wp i18n make-json foo-theme --extensions=".ts, .tsx"`
+    When I run `fp i18n make-json foo-theme --extensions=".ts, .tsx"`
     Then STDOUT should contain:
       """
       Success: Created 2 files.

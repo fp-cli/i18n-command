@@ -1,9 +1,9 @@
 <?php
 
-namespace WP_CLI\I18n;
+namespace FP_CLI\I18n;
 
 use Gettext\Translations;
-use WP_CLI;
+use FP_CLI;
 
 final class BlockExtractor extends JsonSchemaExtractor {
 	/**
@@ -11,12 +11,12 @@ final class BlockExtractor extends JsonSchemaExtractor {
 	 */
 	public static function fromString( $text, Translations $translations, array $options = [] ) {
 		$file = $options['file'];
-		WP_CLI::debug( "Parsing file $file", 'make-pot' );
+		FP_CLI::debug( "Parsing file $file", 'make-pot' );
 
 		$json = json_decode( $text, true );
 
 		if ( null === $json ) {
-			WP_CLI::debug(
+			FP_CLI::debug(
 				sprintf(
 					'Could not parse file %1$s: error code %2$s',
 					$file,

@@ -1,16 +1,16 @@
 <?php
 
-namespace WP_CLI\I18n;
+namespace FP_CLI\I18n;
 
 use DirectoryIterator;
 use Gettext\Translations;
 use IteratorIterator;
 use SplFileInfo;
-use WP_CLI;
-use WP_CLI\Utils;
-use WP_CLI_Command;
+use FP_CLI;
+use FP_CLI\Utils;
+use FP_CLI_Command;
 
-class MakePhpCommand extends WP_CLI_Command {
+class MakePhpCommand extends FP_CLI_Command {
 	/**
 	 * Create PHP files from PO files.
 	 *
@@ -25,21 +25,21 @@ class MakePhpCommand extends WP_CLI_Command {
 	 * ## EXAMPLES
 	 *
 	 *     # Create PHP files for all PO files in the current directory.
-	 *     $ wp i18n make-php .
+	 *     $ fp i18n make-php .
 	 *     Success: Created 3 files.
 	 *
 	 *     # Create a PHP file from a single PO file in a specific directory.
-	 *     $ wp i18n make-php example-plugin-de_DE.po languages
+	 *     $ fp i18n make-php example-plugin-de_DE.po languages
 	 *     Success: Created 1 file.
 	 *
-	 * @when before_wp_load
+	 * @when before_fp_load
 	 *
-	 * @throws WP_CLI\ExitException
+	 * @throws FP_CLI\ExitException
 	 */
 	public function __invoke( $args, $assoc_args ) {
 		$source = realpath( $args[0] );
 		if ( ! $source || ( ! is_file( $source ) && ! is_dir( $source ) ) ) {
-			WP_CLI::error( 'Source file or directory does not exist.' );
+			FP_CLI::error( 'Source file or directory does not exist.' );
 		}
 
 		$destination = is_file( $source ) ? dirname( $source ) : $source;
@@ -48,7 +48,7 @@ class MakePhpCommand extends WP_CLI_Command {
 		}
 
 		if ( ! is_dir( $destination ) && ! mkdir( $destination, 0777, true ) ) {
-			WP_CLI::error( 'Could not create destination directory.' );
+			FP_CLI::error( 'Could not create destination directory.' );
 		}
 
 		if ( is_file( $source ) ) {
@@ -65,7 +65,7 @@ class MakePhpCommand extends WP_CLI_Command {
 			}
 
 			if ( ! $file->isFile() || ! $file->isReadable() ) {
-				WP_CLI::warning( sprintf( 'Could not read file %s', $file->getFilename() ) );
+				FP_CLI::warning( sprintf( 'Could not read file %s', $file->getFilename() ) );
 				continue;
 			}
 
@@ -74,13 +74,13 @@ class MakePhpCommand extends WP_CLI_Command {
 
 			$translations = Translations::fromPoFile( $file->getPathname() );
 			if ( ! PhpArrayGenerator::toFile( $translations, $destination_file ) ) {
-				WP_CLI::warning( sprintf( 'Could not create file %s', $destination_file ) );
+				FP_CLI::warning( sprintf( 'Could not create file %s', $destination_file ) );
 				continue;
 			}
 
 			++$result_count;
 		}
 
-		WP_CLI::success( sprintf( 'Created %d %s.', $result_count, Utils\pluralize( 'file', $result_count ) ) );
+		FP_CLI::success( sprintf( 'Created %d %s.', $result_count, Utils\pluralize( 'file', $result_count ) ) );
 	}
 }

@@ -1,11 +1,11 @@
 <?php
 
-namespace WP_CLI\I18n;
+namespace FP_CLI\I18n;
 
 use Exception;
 use Gettext\Extractors\PhpCode;
 use Gettext\Translations;
-use WP_CLI;
+use FP_CLI;
 
 final class PhpCodeExtractor extends PhpCode {
 	use IterableCodeExtractor;
@@ -43,18 +43,18 @@ final class PhpCodeExtractor extends PhpCode {
 		],
 	];
 
-	protected static $functionsScannerClass = 'WP_CLI\I18n\PhpFunctionsScanner';
+	protected static $functionsScannerClass = 'FP_CLI\I18n\PhpFunctionsScanner';
 
 	/**
 	 * {@inheritdoc}
 	 */
 	public static function fromString( $text, Translations $translations, array $options = [] ) {
-		WP_CLI::debug( "Parsing file {$options['file']}", 'make-pot' );
+		FP_CLI::debug( "Parsing file {$options['file']}", 'make-pot' );
 
 		try {
 			self::fromStringMultiple( $text, [ $translations ], $options );
 		} catch ( Exception $exception ) {
-			WP_CLI::debug(
+			FP_CLI::debug(
 				sprintf(
 					'Could not parse file %1$s: %2$s',
 					$options['file'],

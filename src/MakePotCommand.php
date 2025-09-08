@@ -1,19 +1,19 @@
 <?php
 
-namespace WP_CLI\I18n;
+namespace FP_CLI\I18n;
 
 use Gettext\Extractors\Po;
 use Gettext\Merge;
 use Gettext\Translation;
 use Gettext\Translations;
 use Gettext\Utils\ParsedComment;
-use WP_CLI;
-use WP_CLI_Command;
-use WP_CLI\Utils;
+use FP_CLI;
+use FP_CLI_Command;
+use FP_CLI\Utils;
 use DirectoryIterator;
 use IteratorIterator;
 
-class MakePotCommand extends WP_CLI_Command {
+class MakePotCommand extends FP_CLI_Command {
 	/**
 	 * @var string
 	 */
@@ -171,7 +171,7 @@ class MakePotCommand extends WP_CLI_Command {
 	)/x';
 
 	/**
-	 * Create a POT file for a WordPress project.
+	 * Create a POT file for a FinPress project.
 	 *
 	 * Scans PHP, Blade-PHP and JavaScript files for translatable strings, as well as theme stylesheets and plugin files
 	 * if the source directory is detected as either a plugin or theme.
@@ -252,7 +252,7 @@ class MakePotCommand extends WP_CLI_Command {
 	 *
 	 * [--file-comment=<file-comment>]
 	 * : String that should be added as a comment to the top of the resulting POT file.
-	 * By default, a copyright comment is added for WordPress plugins and themes in the following manner:
+	 * By default, a copyright comment is added for FinPress plugins and themes in the following manner:
 	 *
 	 *      ```
 	 *      Copyright (C) 2018 Example Plugin Author
@@ -273,18 +273,18 @@ class MakePotCommand extends WP_CLI_Command {
 	 *
 	 * ## EXAMPLES
 	 *
-	 *     # Create a POT file for the WordPress plugin/theme in the current directory.
-	 *     $ wp i18n make-pot . languages/my-plugin.pot
+	 *     # Create a POT file for the FinPress plugin/theme in the current directory.
+	 *     $ fp i18n make-pot . languages/my-plugin.pot
 	 *
-	 *     # Create a POT file for the continents and cities list in WordPress core.
-	 *     $ wp i18n make-pot . continents-and-cities.pot --include="wp-admin/includes/continents-cities.php" --ignore-domain
+	 *     # Create a POT file for the continents and cities list in FinPress core.
+	 *     $ fp i18n make-pot . continents-and-cities.pot --include="fp-admin/includes/continents-cities.php" --ignore-domain
 	 *
-	 *     # Create a POT file for the WordPress theme in the current directory with custom headers.
-	 *     $ wp i18n make-pot . languages/my-theme.pot --headers='{"Report-Msgid-Bugs-To":"https://github.com/theme-author/my-theme/","POT-Creation-Date":""}'
+	 *     # Create a POT file for the FinPress theme in the current directory with custom headers.
+	 *     $ fp i18n make-pot . languages/my-theme.pot --headers='{"Report-Msgid-Bugs-To":"https://github.com/theme-author/my-theme/","POT-Creation-Date":""}'
 	 *
-	 * @when before_wp_load
+	 * @when before_fp_load
 	 *
-	 * @throws WP_CLI\ExitException
+	 * @throws FP_CLI\ExitException
 	 */
 	public function __invoke( $args, $assoc_args ) {
 		$this->handle_arguments( $args, $assoc_args );
@@ -292,28 +292,28 @@ class MakePotCommand extends WP_CLI_Command {
 		$translations = $this->extract_strings();
 
 		if ( ! $translations ) {
-			WP_CLI::warning( 'No strings found' );
+			FP_CLI::warning( 'No strings found' );
 		}
 
 		$translations_count = count( $translations );
 
 		if ( 1 === $translations_count ) {
-			WP_CLI::debug( sprintf( 'Extracted %d string', $translations_count ), 'make-pot' );
+			FP_CLI::debug( sprintf( 'Extracted %d string', $translations_count ), 'make-pot' );
 		} else {
-			WP_CLI::debug( sprintf( 'Extracted %d strings', $translations_count ), 'make-pot' );
+			FP_CLI::debug( sprintf( 'Extracted %d strings', $translations_count ), 'make-pot' );
 		}
 
 		if ( ! PotGenerator::toFile( $translations, $this->destination ) ) {
-			WP_CLI::error( 'Could not generate a POT file.' );
+			FP_CLI::error( 'Could not generate a POT file.' );
 		}
 
-		WP_CLI::success( 'POT file successfully generated.' );
+		FP_CLI::success( 'POT file successfully generated.' );
 	}
 
 	/**
 	 * Process arguments from command-line in a reusable way.
 	 *
-	 * @throws WP_CLI\ExitException
+	 * @throws FP_CLI\ExitException
 	 *
 	 * @param array $args       Command arguments.
 	 * @param array $assoc_args Associative arguments.
@@ -338,13 +338,13 @@ class MakePotCommand extends WP_CLI_Command {
 		$ignore_domain = Utils\get_flag_value( $assoc_args, 'ignore-domain', false );
 
 		if ( ! $this->source || ! is_dir( $this->source ) ) {
-			WP_CLI::error( 'Not a valid source directory.' );
+			FP_CLI::error( 'Not a valid source directory.' );
 		}
 
 		$this->main_file_data = $this->get_main_file_data();
 
 		if ( $ignore_domain ) {
-			WP_CLI::debug( 'Extracting all strings regardless of text domain', 'make-pot' );
+			FP_CLI::debug( 'Extracting all strings regardless of text domain', 'make-pot' );
 		}
 
 		if ( ! $ignore_domain ) {
@@ -356,7 +356,7 @@ class MakePotCommand extends WP_CLI_Command {
 
 			$this->domain = Utils\get_flag_value( $assoc_args, 'domain', $this->domain );
 
-			WP_CLI::debug( sprintf( 'Extracting all strings with text domain "%s"', $this->domain ), 'make-pot' );
+			FP_CLI::debug( sprintf( 'Extracting all strings with text domain "%s"', $this->domain ), 'make-pot' );
 		}
 
 		// Determine destination.
@@ -376,10 +376,10 @@ class MakePotCommand extends WP_CLI_Command {
 			$this->destination = $args[1];
 		}
 
-		WP_CLI::debug( sprintf( 'Destination: %s', $this->destination ), 'make-pot' );
+		FP_CLI::debug( sprintf( 'Destination: %s', $this->destination ), 'make-pot' );
 
 		if ( ! is_dir( dirname( $this->destination ) ) && ! mkdir( dirname( $this->destination ), 0777, true ) ) {
-			WP_CLI::error( 'Could not create destination directory.' );
+			FP_CLI::error( 'Could not create destination directory.' );
 		}
 
 		if ( isset( $assoc_args['merge'] ) ) {
@@ -393,7 +393,7 @@ class MakePotCommand extends WP_CLI_Command {
 				$this->merge,
 				function ( $file ) {
 					if ( ! file_exists( $file ) ) {
-						WP_CLI::warning( sprintf( 'Invalid file provided to --merge: %s', $file ) );
+						FP_CLI::warning( sprintf( 'Invalid file provided to --merge: %s', $file ) );
 
 						return false;
 					}
@@ -403,10 +403,10 @@ class MakePotCommand extends WP_CLI_Command {
 			);
 
 			if ( ! empty( $this->merge ) ) {
-				WP_CLI::debug(
+				FP_CLI::debug(
 					sprintf(
 						'Merging with existing POT %s: %s',
-						WP_CLI\Utils\pluralize( 'file', count( $this->merge ) ),
+						FP_CLI\Utils\pluralize( 'file', count( $this->merge ) ),
 						implode( ',', $this->merge )
 					),
 					'make-pot'
@@ -421,11 +421,11 @@ class MakePotCommand extends WP_CLI_Command {
 
 			foreach ( $files as $file ) {
 				if ( ! file_exists( $file ) ) {
-					WP_CLI::warning( sprintf( 'Invalid file provided to --subtract: %s', $file ) );
+					FP_CLI::warning( sprintf( 'Invalid file provided to --subtract: %s', $file ) );
 					continue;
 				}
 
-				WP_CLI::debug( sprintf( 'Ignoring any string already existing in: %s', $file ), 'make-pot' );
+				FP_CLI::debug( sprintf( 'Ignoring any string already existing in: %s', $file ), 'make-pot' );
 
 				$this->exceptions[ $file ] = new Translations();
 				Po::fromFile( $file, $this->exceptions[ $file ] );
@@ -437,7 +437,7 @@ class MakePotCommand extends WP_CLI_Command {
 			$this->include = array_map( [ $this, 'unslashit' ], $this->include );
 			$this->include = array_unique( $this->include );
 
-			WP_CLI::debug( sprintf( 'Only including the following files: %s', implode( ',', $this->include ) ), 'make-pot' );
+			FP_CLI::debug( sprintf( 'Only including the following files: %s', implode( ',', $this->include ) ), 'make-pot' );
 		}
 
 		if ( isset( $assoc_args['exclude'] ) ) {
@@ -446,7 +446,7 @@ class MakePotCommand extends WP_CLI_Command {
 			$this->exclude = array_unique( $this->exclude );
 		}
 
-		WP_CLI::debug( sprintf( 'Excluding the following files: %s', implode( ',', $this->exclude ) ), 'make-pot' );
+		FP_CLI::debug( sprintf( 'Excluding the following files: %s', implode( ',', $this->exclude ) ), 'make-pot' );
 	}
 
 	/**
@@ -469,7 +469,7 @@ class MakePotCommand extends WP_CLI_Command {
 
 		/** @var DirectoryIterator $file */
 		foreach ( $files as $file ) {
-			// wp-content/themes/my-theme/style.css
+			// fp-content/themes/my-theme/style.css
 			if ( $file->isFile() && 'style' === $file->getBasename( '.css' ) && $file->isReadable() ) {
 				$theme_data = FileDataExtractor::get_file_data(
 					$file->getRealPath(),
@@ -481,8 +481,8 @@ class MakePotCommand extends WP_CLI_Command {
 
 				// Stop when it contains a valid Theme Name header.
 				if ( ! empty( $theme_data['Theme Name'] ) ) {
-					WP_CLI::log( 'Theme stylesheet detected.' );
-					WP_CLI::debug( sprintf( 'Theme stylesheet: %s', $file->getRealPath() ), 'make-pot' );
+					FP_CLI::log( 'Theme stylesheet detected.' );
+					FP_CLI::debug( sprintf( 'Theme stylesheet: %s', $file->getRealPath() ), 'make-pot' );
 
 					$this->project_type   = 'theme';
 					$this->main_file_path = $file->getRealPath();
@@ -491,7 +491,7 @@ class MakePotCommand extends WP_CLI_Command {
 				}
 			}
 
-			// wp-content/themes/my-themes/theme-a/style.css
+			// fp-content/themes/my-themes/theme-a/style.css
 			if ( $file->isDir() && ! $file->isDot() && is_readable( $file->getRealPath() . '/style.css' ) ) {
 				$theme_data = FileDataExtractor::get_file_data(
 					$file->getRealPath() . '/style.css',
@@ -503,8 +503,8 @@ class MakePotCommand extends WP_CLI_Command {
 
 				// Stop when it contains a valid Theme Name header.
 				if ( ! empty( $theme_data['Theme Name'] ) ) {
-					WP_CLI::log( 'Theme stylesheet detected.' );
-					WP_CLI::debug( sprintf( 'Theme stylesheet: %s', $file->getRealPath() . '/style.css' ), 'make-pot' );
+					FP_CLI::log( 'Theme stylesheet detected.' );
+					FP_CLI::debug( sprintf( 'Theme stylesheet: %s', $file->getRealPath() . '/style.css' ), 'make-pot' );
 
 					$this->project_type   = 'theme';
 					$this->main_file_path = $file->getRealPath();
@@ -513,7 +513,7 @@ class MakePotCommand extends WP_CLI_Command {
 				}
 			}
 
-			// wp-content/plugins/my-plugin/my-plugin.php
+			// fp-content/plugins/my-plugin/my-plugin.php
 			if ( $file->isFile() && $file->isReadable() && 'php' === $file->getExtension() ) {
 				$plugin_data = FileDataExtractor::get_file_data(
 					$file->getRealPath(),
@@ -525,8 +525,8 @@ class MakePotCommand extends WP_CLI_Command {
 
 				// Stop when we find a file with a valid Plugin Name header.
 				if ( ! empty( $plugin_data['Plugin Name'] ) ) {
-					WP_CLI::log( 'Plugin file detected.' );
-					WP_CLI::debug( sprintf( 'Plugin file: %s', $file->getRealPath() ), 'make-pot' );
+					FP_CLI::log( 'Plugin file detected.' );
+					FP_CLI::debug( sprintf( 'Plugin file: %s', $file->getRealPath() ), 'make-pot' );
 
 					$this->project_type   = 'plugin';
 					$this->main_file_path = $file->getRealPath();
@@ -536,7 +536,7 @@ class MakePotCommand extends WP_CLI_Command {
 			}
 		}
 
-		WP_CLI::debug( 'No valid theme stylesheet or plugin file found, treating as a regular project.', 'make-pot' );
+		FP_CLI::debug( 'No valid theme stylesheet or plugin file found, treating as a regular project.', 'make-pot' );
 
 		return [];
 	}
@@ -582,7 +582,7 @@ class MakePotCommand extends WP_CLI_Command {
 	/**
 	 * Creates a POT file and stores it on disk.
 	 *
-	 * @throws WP_CLI\ExitException
+	 * @throws FP_CLI\ExitException
 	 *
 	 * @return Translations A Translation set.
 	 */
@@ -641,9 +641,9 @@ class MakePotCommand extends WP_CLI_Command {
 			if ( ! $this->skip_php ) {
 				$options = [
 					// Extract 'Template Name' headers in theme files.
-					'wpExtractTemplates' => $is_theme,
+					'fpExtractTemplates' => $is_theme,
 					// Extract 'Title' and 'Description' headers from pattern files.
-					'wpExtractPatterns'  => $is_theme,
+					'fpExtractPatterns'  => $is_theme,
 					'include'            => $this->include,
 					'exclude'            => $this->exclude,
 					'extensions'         => [ 'php' ],
@@ -738,7 +738,7 @@ class MakePotCommand extends WP_CLI_Command {
 				}
 			}
 		} catch ( \Exception $e ) {
-			WP_CLI::error( $e->getMessage() );
+			FP_CLI::error( $e->getMessage() );
 		}
 
 		foreach ( $this->exceptions as $file => $exception_translations ) {
@@ -794,7 +794,7 @@ class MakePotCommand extends WP_CLI_Command {
 					$translation->getOriginal(),
 					$location
 				);
-				WP_CLI::warning( $message );
+				FP_CLI::warning( $message );
 			}
 
 			// Check 2: Flag strings with different translator comments.
@@ -844,7 +844,7 @@ class MakePotCommand extends WP_CLI_Command {
 						$location,
 						implode( "\n", $unique_comments )
 					);
-					WP_CLI::warning( $message );
+					FP_CLI::warning( $message );
 				}
 			}
 
@@ -857,7 +857,7 @@ class MakePotCommand extends WP_CLI_Command {
 					'Found string without translatable content. %s',
 					$location
 				);
-				WP_CLI::warning( $message );
+				FP_CLI::warning( $message );
 			}
 
 			// Check 4: Flag strings with multiple unordered placeholders (%s %s %s vs. %1$s %2$s %3$s).
@@ -869,7 +869,7 @@ class MakePotCommand extends WP_CLI_Command {
 					'Multiple placeholders should be ordered. %s',
 					$location
 				);
-				WP_CLI::warning( $message );
+				FP_CLI::warning( $message );
 			}
 
 			if ( $translation->hasPlural() ) {
@@ -879,14 +879,14 @@ class MakePotCommand extends WP_CLI_Command {
 				preg_match_all( self::SPRINTF_PLACEHOLDER_REGEX, $translation->getPlural(), $plural_placeholders );
 				$plural_placeholders = $plural_placeholders[0];
 
-				// see https://developer.wordpress.org/plugins/internationalization/how-to-internationalize-your-plugin/#plurals
+				// see https://developer.finpress.org/plugins/internationalization/how-to-internationalize-your-plugin/#plurals
 				if ( count( $single_placeholders ) < count( $plural_placeholders ) ) {
 					// Check 5: Flag things like _n( 'One comment', '%s Comments' )
 					$message = sprintf(
-						'Missing singular placeholder, needed for some languages. See https://developer.wordpress.org/plugins/internationalization/how-to-internationalize-your-plugin/#plurals %s',
+						'Missing singular placeholder, needed for some languages. See https://developer.finpress.org/plugins/internationalization/how-to-internationalize-your-plugin/#plurals %s',
 						$location
 					);
-					WP_CLI::warning( $message );
+					FP_CLI::warning( $message );
 				} else {
 					// Reordering is fine, but mismatched placeholders is probably wrong.
 					sort( $single_placeholders );
@@ -898,7 +898,7 @@ class MakePotCommand extends WP_CLI_Command {
 							'Mismatched placeholders for singular and plural string. %s',
 							$location
 						);
-						WP_CLI::warning( $message );
+						FP_CLI::warning( $message );
 					}
 				}
 			}
@@ -923,7 +923,7 @@ class MakePotCommand extends WP_CLI_Command {
 			if ( ! empty( $this->main_file_data['License'] ) ) {
 				return sprintf(
 					"Copyright (C) %1\$s %2\$s\nThis file is distributed under the %3\$s.",
-					date( 'Y' ), // phpcs:ignore WordPress.DateTime.RestrictedFunctions.date_date
+					date( 'Y' ), // phpcs:ignore FinPress.DateTime.RestrictedFunctions.date_date
 					$this->main_file_data['Author'],
 					$this->main_file_data['License']
 				);
@@ -931,7 +931,7 @@ class MakePotCommand extends WP_CLI_Command {
 
 			return sprintf(
 				"Copyright (C) %1\$s %2\$s\nThis file is distributed under the same license as the %3\$s theme.",
-				date( 'Y' ), // phpcs:ignore WordPress.DateTime.RestrictedFunctions.date_date
+				date( 'Y' ), // phpcs:ignore FinPress.DateTime.RestrictedFunctions.date_date
 				$this->main_file_data['Author'],
 				$this->main_file_data['Theme Name']
 			);
@@ -941,7 +941,7 @@ class MakePotCommand extends WP_CLI_Command {
 			if ( ! empty( $this->main_file_data['License'] ) ) {
 				return sprintf(
 					"Copyright (C) %1\$s %2\$s\nThis file is distributed under the %3\$s.",
-					date( 'Y' ), // phpcs:ignore WordPress.DateTime.RestrictedFunctions.date_date
+					date( 'Y' ), // phpcs:ignore FinPress.DateTime.RestrictedFunctions.date_date
 					$this->main_file_data['Author'],
 					$this->main_file_data['License']
 				);
@@ -949,7 +949,7 @@ class MakePotCommand extends WP_CLI_Command {
 
 			return sprintf(
 				"Copyright (C) %1\$s %2\$s\nThis file is distributed under the same license as the %3\$s plugin.",
-				date( 'Y' ), // phpcs:ignore WordPress.DateTime.RestrictedFunctions.date_date
+				date( 'Y' ), // phpcs:ignore FinPress.DateTime.RestrictedFunctions.date_date
 				$this->main_file_data['Author'],
 				$this->main_file_data['Plugin Name']
 			);
@@ -965,7 +965,7 @@ class MakePotCommand extends WP_CLI_Command {
 	 */
 	protected function set_default_headers( $translations ) {
 		$name         = null;
-		$version      = $this->get_wp_version();
+		$version      = $this->get_fp_version();
 		$bugs_address = null;
 
 		if ( ! $version && isset( $this->main_file_data['Version'] ) ) {
@@ -974,10 +974,10 @@ class MakePotCommand extends WP_CLI_Command {
 
 		if ( isset( $this->main_file_data['Theme Name'] ) ) {
 			$name         = $this->main_file_data['Theme Name'];
-			$bugs_address = sprintf( 'https://wordpress.org/support/theme/%s', $this->slug );
+			$bugs_address = sprintf( 'https://finpress.org/support/theme/%s', $this->slug );
 		} elseif ( isset( $this->main_file_data['Plugin Name'] ) ) {
 			$name         = $this->main_file_data['Plugin Name'];
-			$bugs_address = sprintf( 'https://wordpress.org/support/plugin/%s', $this->slug );
+			$bugs_address = sprintf( 'https://finpress.org/support/plugin/%s', $this->slug );
 		}
 
 		if ( null !== $this->package_name ) {
@@ -994,7 +994,7 @@ class MakePotCommand extends WP_CLI_Command {
 
 		$translations->setHeader( 'Last-Translator', 'FULL NAME <EMAIL@ADDRESS>' );
 		$translations->setHeader( 'Language-Team', 'LANGUAGE <LL@li.org>' );
-		$translations->setHeader( 'X-Generator', 'WP-CLI ' . WP_CLI_VERSION );
+		$translations->setHeader( 'X-Generator', 'FP-CLI ' . FP_CLI_VERSION );
 
 		foreach ( $this->headers as $key => $value ) {
 			$translations->setHeader( $key, $value );
@@ -1002,16 +1002,16 @@ class MakePotCommand extends WP_CLI_Command {
 	}
 
 	/**
-	 * Extracts the WordPress version number from wp-includes/version.php.
+	 * Extracts the FinPress version number from fp-includes/version.php.
 	 *
 	 * @return string|false Version number on success, false otherwise.
 	 */
-	protected function get_wp_version() {
-		$version_php = $this->source . '/wp-includes/version.php';
+	protected function get_fp_version() {
+		$version_php = $this->source . '/fp-includes/version.php';
 		if ( ! file_exists( $version_php ) || ! is_readable( $version_php ) ) {
 			return false;
 		}
 
-		return preg_match( '/\$wp_version\s*=\s*\'(.*?)\';/', file_get_contents( $version_php ), $matches ) ? $matches[1] : false;
+		return preg_match( '/\$fp_version\s*=\s*\'(.*?)\';/', file_get_contents( $version_php ), $matches ) ? $matches[1] : false;
 	}
 }

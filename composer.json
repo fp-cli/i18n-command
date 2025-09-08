@@ -1,8 +1,8 @@
 {
-    "name": "wp-cli/i18n-command",
-    "type": "wp-cli-package",
-    "description": "Provides internationalization tools for WordPress projects.",
-    "homepage": "https://github.com/wp-cli/i18n-command",
+    "name": "fp-cli/i18n-command",
+    "type": "fp-cli-package",
+    "description": "Provides internationalization tools for FinPress projects.",
+    "homepage": "https://github.com/fp-cli/i18n-command",
     "license": "MIT",
     "authors": [
         {
@@ -14,11 +14,11 @@
         "eftec/bladeone": "3.52",
         "gettext/gettext": "^4.8",
         "mck89/peast": "^1.13.11",
-        "wp-cli/wp-cli": "^2.12"
+        "fp-cli/fp-cli": "^2.12"
     },
     "require-dev": {
-        "wp-cli/scaffold-command": "^1.2 || ^2",
-        "wp-cli/wp-cli-tests": "^5.0.0"
+        "fp-cli/scaffold-command": "^1.2 || ^2",
+        "fp-cli/fp-cli-tests": "^5.0.0"
     },
     "suggest": {
         "ext-json": "Used for reading and generating JSON translation files",
@@ -29,7 +29,7 @@
         "sort-packages": true,
         "allow-plugins": {
             "dealerdirect/phpcodesniffer-composer-installer": true,
-            "johnpbloch/wordpress-core-installer": true,
+            "johnpbloch/finpress-core-installer": true,
             "phpstan/extension-installer": true
         },
         "lock": false
@@ -50,7 +50,7 @@
     },
     "autoload": {
         "psr-4": {
-            "WP_CLI\\I18n\\": "src/"
+            "FP_CLI\\I18n\\": "src/"
         },
         "files": [
             "i18n-command.php"
@@ -75,6 +75,6 @@
         ]
     },
     "support": {
-        "issues": "https://github.com/wp-cli/i18n-command/issues"
+        "issues": "https://github.com/fp-cli/i18n-command/issues"
     }
 }

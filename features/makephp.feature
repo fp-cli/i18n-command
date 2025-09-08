@@ -4,7 +4,7 @@ Feature: Generate PHP files from PO files
     Given an empty directory
 
   Scenario: Bail for invalid source directories
-    When I try `wp i18n make-php foo`
+    When I try `fp i18n make-php foo`
     Then STDERR should contain:
       """
       Error: Source file or directory does not exist.
@@ -20,7 +20,7 @@ Feature: Generate PHP files from PO files
       msgid ""
       msgstr ""
       "Project-Id-Version: Foo Plugin\n"
-      "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/foo-plugin\n"
+      "Report-Msgid-Bugs-To: https://finpress.org/support/plugin/foo-plugin\n"
       "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
       "Language-Team: LANGUAGE <LL@li.org>\n"
       "Language: de_DE\n"
@@ -37,7 +37,7 @@ Feature: Generate PHP files from PO files
       msgstr "Foo Plugin"
       """
 
-    When I run `wp i18n make-php foo-plugin`
+    When I run `fp i18n make-php foo-plugin`
     Then STDOUT should contain:
       """
       Success: Created 1 file.
@@ -54,7 +54,7 @@ Feature: Generate PHP files from PO files
       msgid ""
       msgstr ""
       "Project-Id-Version: Foo Plugin\n"
-      "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/foo-plugin\n"
+      "Report-Msgid-Bugs-To: https://finpress.org/support/plugin/foo-plugin\n"
       "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
       "Language-Team: LANGUAGE <LL@li.org>\n"
       "Language: de_DE\n"
@@ -71,7 +71,7 @@ Feature: Generate PHP files from PO files
       msgstr "Foo Plugin"
       """
 
-    When I run `wp i18n make-php foo-plugin result`
+    When I run `fp i18n make-php foo-plugin result`
     Then STDOUT should contain:
       """
       Success: Created 1 file.
@@ -102,49 +102,49 @@ Feature: Generate PHP files from PO files
       #. translators: Translate this to the correct language tag for your locale, see
       #. https://www.w3.org/International/articles/language-tags/ for reference. Do
       #. not translate into your own language.
-      #: wp-includes/general-template.php:716
+      #: fp-includes/general-template.php:716
       msgid "html_lang_attribute"
       msgstr "de-DE"
 
-      #. translators: 'rtl' or 'ltr'. This sets the text direction for WordPress.
-      #: wp-includes/class-wp-locale.php:223
+      #. translators: 'rtl' or 'ltr'. This sets the text direction for FinPress.
+      #: fp-includes/class-fp-locale.php:223
       msgctxt "text direction"
       msgid "ltr"
       msgstr "ltr"
 
       #. translators: $dec_point argument for https://secure.php.net/number_format,
       #. default is .
-      #: wp-includes/class-wp-locale.php:215
+      #: fp-includes/class-fp-locale.php:215
       msgid "number_format_decimal_point"
       msgstr ","
 
       #. translators: $thousands_sep argument for
       #. https://secure.php.net/number_format, default is ,
-      #: wp-includes/class-wp-locale.php:202
+      #: fp-includes/class-fp-locale.php:202
       msgid "number_format_thousands_sep"
       msgstr "."
 
       #. translators: %s: Plugin name and version
-      #: wp-includes/script-loader.php:620
+      #: fp-includes/script-loader.php:620
       msgid "Update %s now"
       msgstr "Jetzt %s aktualisieren"
 
       #. translators: Privacy data request subject. 1: Site name, 2: Name of the action
-      #: wp-includes/user.php:3445
+      #: fp-includes/user.php:3445
       msgid "[%1$s] Confirm Action: %2$s"
       msgstr "[%1$s] Aktion bestätigen: %2$s"
 
       #. translators: %s: Site name.
-      #: wp-includes/user.php:3175
+      #: fp-includes/user.php:3175
       msgid "[%s] Erasure Request Fulfilled"
       msgstr "[%s] Löschauftrag ausgeführt"
 
-      #: wp-admin/includes/file.php:2415
+      #: fp-admin/includes/file.php:2415
       msgid "[%s] Personal Data Export"
       msgstr "[%s] Export personenbezogener Daten"
       """
 
-    When I run `wp i18n make-php foo-plugin`
+    When I run `fp i18n make-php foo-plugin`
     Then STDOUT should contain:
       """
       Success: Created 1 file.
@@ -166,7 +166,7 @@ Feature: Generate PHP files from PO files
       msgid ""
       msgstr ""
       "Project-Id-Version: Foo Plugin\n"
-      "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/foo-plugin\n"
+      "Report-Msgid-Bugs-To: https://finpress.org/support/plugin/foo-plugin\n"
       "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
       "Language-Team: LANGUAGE <LL@li.org>\n"
       "Language: de_DE\n"
@@ -194,7 +194,7 @@ Feature: Generate PHP files from PO files
       msgstr[1] "Sie haben %d neue Nachrichten"
       """
 
-    When I run `wp i18n make-php foo-plugin`
+    When I run `fp i18n make-php foo-plugin`
     Then STDOUT should contain:
       """
       Success: Created 1 file.
@@ -214,7 +214,7 @@ Feature: Generate PHP files from PO files
       msgid ""
       msgstr ""
       "Project-Id-Version: Foo Plugin\n"
-      "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/foo-plugin\n"
+      "Report-Msgid-Bugs-To: https://finpress.org/support/plugin/foo-plugin\n"
       "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
       "Language-Team: LANGUAGE <LL@li.org>\n"
       "Language: de_DE\n"
@@ -241,7 +241,7 @@ Feature: Generate PHP files from PO files
       msgstr[1] ""
       """
 
-    When I run `wp i18n make-php foo-plugin`
+    When I run `fp i18n make-php foo-plugin`
     Then STDOUT should contain:
       """
       Success: Created 1 file.

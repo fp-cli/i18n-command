@@ -1,6 +1,6 @@
 <?php
 
-namespace WP_CLI\I18n;
+namespace FP_CLI\I18n;
 
 use Gettext\Generators\Jed;
 use Gettext\Translation;
@@ -30,7 +30,7 @@ class JedGenerator extends Jed {
 
 		$data = [
 			'translation-revision-date' => $translations->getHeader( 'PO-Revision-Date' ),
-			'generator'                 => 'WP-CLI/' . WP_CLI_VERSION,
+			'generator'                 => 'FP-CLI/' . FP_CLI_VERSION,
 			'source'                    => $options['source'],
 			'domain'                    => $domain,
 			'locale_data'               => [

@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
-<ruleset name="WP-CLI-i18n">
-	<description>Custom ruleset for WP-CLI I18n-command</description>
+<ruleset name="FP-CLI-i18n">
+	<description>Custom ruleset for FP-CLI I18n-command</description>
 
 	<!--
 	#############################################################################
@@ -28,11 +28,11 @@
 
 	<!--
 	#############################################################################
-	USE THE WP_CLI_CS RULESET
+	USE THE FP_CLI_CS RULESET
 	#############################################################################
 	-->
 
-	<rule ref="WP_CLI_CS"/>
+	<rule ref="FP_CLI_CS"/>
 
 	<!--
 	#############################################################################
@@ -45,23 +45,23 @@
 	<config name="testVersion" value="7.2-"/>
 
 	<!-- Verify that everything in the global namespace is either namespaced or prefixed.
-		 See: https://github.com/WordPress-Coding-Standards/WordPress-Coding-Standards/wiki/Customizable-sniff-properties#naming-conventions-prefix-everything-in-the-global-namespace -->
-	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		 See: https://github.com/FinPress-Coding-Standards/FinPress-Coding-Standards/wiki/Customizable-sniff-properties#naming-conventions-prefix-everything-in-the-global-namespace -->
+	<rule ref="FinPress.NamingConventions.PrefixAllGlobals">
 		<properties>
 			<property name="prefixes" type="array">
-				<element value="WP_CLI\I18n"/><!-- Namespaces. -->
-				<element value="wpcli_i18n"/><!-- Global variables and such. -->
+				<element value="FP_CLI\I18n"/><!-- Namespaces. -->
+				<element value="fpcli_i18n"/><!-- Global variables and such. -->
 			</property>
 		</properties>
 	</rule>
 
 	<!-- Whitelist method names for classes that extend a PSR-2 package. -->
-	<rule ref="WordPress.NamingConventions.ValidFunctionName.MethodNameInvalid">
+	<rule ref="FinPress.NamingConventions.ValidFunctionName.MethodNameInvalid">
 		<exclude-pattern>*/src/IterableCodeExtractor\.php$</exclude-pattern>
 	</rule>
 
 	<!-- Whitelist property name for a a JSON-decoded object. -->
-	<rule ref="WordPress.NamingConventions.ValidVariableName">
+	<rule ref="FinPress.NamingConventions.ValidVariableName">
 		<properties>
 			<property name="allowed_custom_properties" type="array">
 				<element value="sourcesContent"/>
@@ -79,7 +79,7 @@
 	</rule>
 
 	<!-- Whitelist method names for classes that extend a PSR-2 package. -->
-	<rule ref="WordPress.DateTime.RestrictedFunctions.date_date">
+	<rule ref="FinPress.DateTime.RestrictedFunctions.date_date">
 		<exclude-pattern>*/src/MakePotCommand\.php$</exclude-pattern>
 	</rule>
 

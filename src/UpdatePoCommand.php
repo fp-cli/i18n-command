@@ -1,6 +1,6 @@
 <?php
 
-namespace WP_CLI\I18n;
+namespace FP_CLI\I18n;
 
 use DirectoryIterator;
 use Gettext\Extractors\Po;
@@ -8,11 +8,11 @@ use Gettext\Merge;
 use Gettext\Translations;
 use IteratorIterator;
 use SplFileInfo;
-use WP_CLI;
-use WP_CLI\Utils;
-use WP_CLI_Command;
+use FP_CLI;
+use FP_CLI\Utils;
+use FP_CLI_Command;
 
-class UpdatePoCommand extends WP_CLI_Command {
+class UpdatePoCommand extends FP_CLI_Command {
 	/**
 	 * Update PO files from a POT file.
 	 *
@@ -30,25 +30,25 @@ class UpdatePoCommand extends WP_CLI_Command {
 	 * ## EXAMPLES
 	 *
 	 *     # Update all PO files from a POT file in the current directory.
-	 *     $ wp i18n update-po example-plugin.pot
+	 *     $ fp i18n update-po example-plugin.pot
 	 *     Success: Updated 3 files.
 	 *
 	 *     # Update a PO file from a POT file.
-	 *     $ wp i18n update-po example-plugin.pot example-plugin-de_DE.po
+	 *     $ fp i18n update-po example-plugin.pot example-plugin-de_DE.po
 	 *     Success: Updated 1 file.
 	 *
 	 *     # Update all PO files in a given directory from a POT file.
-	 *     $ wp i18n update-po example-plugin.pot languages
+	 *     $ fp i18n update-po example-plugin.pot languages
 	 *     Success: Updated 2 files.
 	 *
-	 * @when before_wp_load
+	 * @when before_fp_load
 	 *
-	 * @throws WP_CLI\ExitException
+	 * @throws FP_CLI\ExitException
 	 */
 	public function __invoke( $args, $assoc_args ) {
 		$source = realpath( $args[0] );
 		if ( ! $source || ! is_file( $source ) ) {
-			WP_CLI::error( 'Source file does not exist.' );
+			FP_CLI::error( 'Source file does not exist.' );
 		}
 
 		$destination = dirname( $source );
@@ -58,7 +58,7 @@ class UpdatePoCommand extends WP_CLI_Command {
 		}
 
 		if ( ! file_exists( $destination ) ) {
-			WP_CLI::error( 'Destination file/folder does not exist.' );
+			FP_CLI::error( 'Destination file/folder does not exist.' );
 		}
 
 		if ( is_file( $destination ) ) {
@@ -77,7 +77,7 @@ class UpdatePoCommand extends WP_CLI_Command {
 			}
 
 			if ( ! $file->isFile() || ! $file->isReadable() ) {
-				WP_CLI::warning( sprintf( 'Could not read file %s', $file->getFilename() ) );
+				FP_CLI::warning( sprintf( 'Could not read file %s', $file->getFilename() ) );
 				continue;
 			}
 
@@ -88,13 +88,13 @@ class UpdatePoCommand extends WP_CLI_Command {
 			);
 
 			if ( ! $po_translations->toPoFile( $file->getPathname() ) ) {
-				WP_CLI::warning( sprintf( 'Could not update file %s', $file->getPathname() ) );
+				FP_CLI::warning( sprintf( 'Could not update file %s', $file->getPathname() ) );
 				continue;
 			}
 
 			++$result_count;
 		}
 
-		WP_CLI::success( sprintf( 'Updated %d %s.', $result_count, Utils\pluralize( 'file', $result_count ) ) );
+		FP_CLI::success( sprintf( 'Updated %d %s.', $result_count, Utils\pluralize( 'file', $result_count ) ) );
 	}
 }

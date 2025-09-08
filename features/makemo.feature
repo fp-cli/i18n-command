@@ -4,7 +4,7 @@ Feature: Generate MO files from PO files
     Given an empty directory
 
   Scenario: Bail for invalid source directories
-    When I try `wp i18n make-mo foo`
+    When I try `fp i18n make-mo foo`
     Then STDERR should contain:
       """
       Error: Source file or directory does not exist.
@@ -15,7 +15,7 @@ Feature: Generate MO files from PO files
     And a foo/foo.po file:
       """
       """
-    When I try `wp i18n make-mo foo test.mo `
+    When I try `fp i18n make-mo foo test.mo `
     Then STDERR should contain:
       """
       Error: Destination file not supported when source is a directory.
@@ -30,7 +30,7 @@ Feature: Generate MO files from PO files
       msgid ""
       msgstr ""
       "Project-Id-Version: Foo Plugin\n"
-      "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/foo-plugin\n"
+      "Report-Msgid-Bugs-To: https://finpress.org/support/plugin/foo-plugin\n"
       "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
       "Language-Team: LANGUAGE <LL@li.org>\n"
       "Language: de_DE\n"
@@ -47,7 +47,7 @@ Feature: Generate MO files from PO files
       msgstr "Foo Plugin"
       """
 
-    When I run `wp i18n make-mo foo-plugin`
+    When I run `fp i18n make-mo foo-plugin`
     Then STDOUT should contain:
       """
       Success: Created 1 file.
@@ -58,7 +58,7 @@ Feature: Generate MO files from PO files
     Given a foo.po file:
       """
       """
-    When I run `wp i18n make-mo foo.po bar.mo`
+    When I run `fp i18n make-mo foo.po bar.mo`
     Then STDOUT should contain:
       """
       Success: Created 1 file.
@@ -69,7 +69,7 @@ Feature: Generate MO files from PO files
     Given a foo.po file:
       """
       """
-    When I run `wp i18n make-mo foo.po bar`
+    When I run `fp i18n make-mo foo.po bar`
     Then STDOUT should contain:
       """
       Success: Created 1 file.
@@ -80,7 +80,7 @@ Feature: Generate MO files from PO files
     Given a foo.po file:
       """
       """
-    When I run `wp i18n make-mo foo.po`
+    When I run `fp i18n make-mo foo.po`
     Then STDOUT should contain:
       """
       Success: Created 1 file.
@@ -96,7 +96,7 @@ Feature: Generate MO files from PO files
       msgid ""
       msgstr ""
       "Project-Id-Version: Foo Plugin\n"
-      "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/foo-plugin\n"
+      "Report-Msgid-Bugs-To: https://finpress.org/support/plugin/foo-plugin\n"
       "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
       "Language-Team: LANGUAGE <LL@li.org>\n"
       "Language: de_DE\n"
@@ -113,7 +113,7 @@ Feature: Generate MO files from PO files
       msgstr "Foo Plugin"
       """
 
-    When I run `wp i18n make-mo foo-plugin result`
+    When I run `fp i18n make-mo foo-plugin result`
     Then STDOUT should contain:
       """
       Success: Created 1 file.
@@ -130,7 +130,7 @@ Feature: Generate MO files from PO files
       msgid ""
       msgstr ""
       "Project-Id-Version: Foo Plugin\n"
-      "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/foo-plugin\n"
+      "Report-Msgid-Bugs-To: https://finpress.org/support/plugin/foo-plugin\n"
       "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
       "Language-Team: LANGUAGE <LL@li.org>\n"
       "Language: de_DE\n"
@@ -147,7 +147,7 @@ Feature: Generate MO files from PO files
       msgstr "Foo Plugin"
       """
 
-    When I run `wp i18n make-mo foo-plugin`
+    When I run `fp i18n make-mo foo-plugin`
     Then STDOUT should contain:
       """
       Success: Created 1 file.
@@ -171,7 +171,7 @@ Feature: Generate MO files from PO files
       msgid ""
       msgstr ""
       "Project-Id-Version: Foo Plugin\n"
-      "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/foo-plugin\n"
+      "Report-Msgid-Bugs-To: https://finpress.org/support/plugin/foo-plugin\n"
       "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
       "Language-Team: LANGUAGE <LL@li.org>\n"
       "Language: de_DE\n"
@@ -188,7 +188,7 @@ Feature: Generate MO files from PO files
       msgstr "Bar Plugin"
       """
 
-    When I run `wp i18n make-mo foo-plugin`
+    When I run `fp i18n make-mo foo-plugin`
     Then STDOUT should contain:
       """
       Success: Created 1 file.

@@ -1,11 +1,11 @@
 <?php
 
 
-namespace WP_CLI\I18n\Tests;
+namespace FP_CLI\I18n\Tests;
 
-use WP_CLI\I18n\MakeJsonCommand;
-use WP_CLI\Tests\TestCase;
-use WP_CLI\Utils;
+use FP_CLI\I18n\MakeJsonCommand;
+use FP_CLI\Tests\TestCase;
+use FP_CLI\Utils;
 
 class MakeJsonMapTest extends TestCase {
 	/** @var string A path files are located */

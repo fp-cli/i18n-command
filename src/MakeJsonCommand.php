@@ -1,19 +1,19 @@
 <?php
 
-namespace WP_CLI\I18n;
+namespace FP_CLI\I18n;
 
 use Gettext\Extractors\Po as PoExtractor;
 use Gettext\Generators\Po as PoGenerator;
 use Gettext\Translation;
 use Gettext\Translations;
-use WP_CLI;
-use WP_CLI_Command;
-use WP_CLI\Utils;
+use FP_CLI;
+use FP_CLI_Command;
+use FP_CLI\Utils;
 use DirectoryIterator;
 use IteratorIterator;
 use SplFileInfo;
 
-class MakeJsonCommand extends WP_CLI_Command {
+class MakeJsonCommand extends FP_CLI_Command {
 	/**
 	 * Options passed to json_encode().
 	 *
@@ -24,11 +24,11 @@ class MakeJsonCommand extends WP_CLI_Command {
 	/**
 	 * Extract JavaScript strings from PO files and add them to individual JSON files.
 	 *
-	 * For JavaScript internationalization purposes, WordPress requires translations to be split up into
+	 * For JavaScript internationalization purposes, FinPress requires translations to be split up into
 	 * one Jed-formatted JSON file per JavaScript source file.
 	 *
-	 * See https://make.wordpress.org/core/2018/11/09/new-javascript-i18n-support-in-wordpress/ to learn more
-	 * about WordPress JavaScript internationalization.
+	 * See https://make.finpress.org/core/2018/11/09/new-javascript-i18n-support-in-finpress/ to learn more
+	 * about FinPress JavaScript internationalization.
 	 *
 	 * ## OPTIONS
 	 *
@@ -61,23 +61,23 @@ class MakeJsonCommand extends WP_CLI_Command {
 	 * ## EXAMPLES
 	 *
 	 *     # Create JSON files for all PO files in the languages directory
-	 *     $ wp i18n make-json languages
+	 *     $ fp i18n make-json languages
 	 *
 	 *     # Create JSON files for my-plugin-de_DE.po and leave the PO file untouched.
-	 *     $ wp i18n make-json my-plugin-de_DE.po /tmp --no-purge
+	 *     $ fp i18n make-json my-plugin-de_DE.po /tmp --no-purge
 	 *
 	 *     # Create JSON files with mapping
-	 *     $ wp i18n make-json languages --use-map=build/map.json
+	 *     $ fp i18n make-json languages --use-map=build/map.json
 	 *
 	 *     # Create JSON files with multiple mappings
-	 *     $ wp i18n make-json languages '--use-map=["build/map.json","build/map2.json"]'
+	 *     $ fp i18n make-json languages '--use-map=["build/map.json","build/map2.json"]'
 	 *
 	 *     # Create JSON files with object mapping
-	 *     $ wp i18n make-json languages '--use-map={"source/index.js":"build/index.js"}'
+	 *     $ fp i18n make-json languages '--use-map={"source/index.js":"build/index.js"}'
 	 *
-	 * @when before_wp_load
+	 * @when before_fp_load
 	 *
-	 * @throws WP_CLI\ExitException
+	 * @throws FP_CLI\ExitException
 	 */
 	public function __invoke( $args, $assoc_args ) {
 		$assoc_args      = Utils\parse_shell_arrays( $assoc_args, array( 'use-map' ) );
@@ -99,7 +99,7 @@ class MakeJsonCommand extends WP_CLI_Command {
 		$source = realpath( $args[0] );
 
 		if ( ! $source || ( ! is_file( $source ) && ! is_dir( $source ) ) ) {
-			WP_CLI::error( 'Source file or directory does not exist.' );
+			FP_CLI::error( 'Source file or directory does not exist.' );
 		}
 
 		$destination = is_file( $source ) ? dirname( $source ) : $source;
@@ -110,11 +110,11 @@ class MakeJsonCommand extends WP_CLI_Command {
 
 		$map = $this->build_map( $map_paths );
 		if ( is_array( $map ) && empty( $map ) ) {
-			WP_CLI::error( 'No valid keys found. No file was created.' );
+			FP_CLI::error( 'No valid keys found. No file was created.' );
 		}
 
 		if ( ! is_dir( $destination ) && ! mkdir( $destination, 0777, true ) ) {
-			WP_CLI::error( 'Could not create destination directory.' );
+			FP_CLI::error( 'Could not create destination directory.' );
 		}
 
 		$result_count = 0;
@@ -135,7 +135,7 @@ class MakeJsonCommand extends WP_CLI_Command {
 					$removed = $this->remove_js_strings_from_po_file( $file->getRealPath() );
 
 					if ( ! $removed ) {
-						WP_CLI::warning( sprintf( 'Could not update file %s', basename( $source ) ) );
+						FP_CLI::warning( sprintf( 'Could not update file %s', basename( $source ) ) );
 						continue;
 					}
 
@@ -145,14 +145,14 @@ class MakeJsonCommand extends WP_CLI_Command {
 
 						$translations = Translations::fromPoFile( $file->getPathname() );
 						if ( ! $translations->toMoFile( $destination_file ) ) {
-							WP_CLI::warning( "Could not create file {$destination_file}" );
+							FP_CLI::warning( "Could not create file {$destination_file}" );
 						}
 					}
 				}
 			}
 		}
 
-		WP_CLI::success( sprintf( 'Created %d %s.', $result_count, Utils\pluralize( 'file', $result_count ) ) );
+		FP_CLI::success( sprintf( 'Created %d %s.', $result_count, Utils\pluralize( 'file', $result_count ) ) );
 	}
 
 	/**
@@ -173,10 +173,10 @@ class MakeJsonCommand extends WP_CLI_Command {
 			$paths_or_maps = [ $paths_or_maps ];
 		}
 		$paths = array_filter( $paths_or_maps, 'is_string' );
-		WP_CLI::debug( sprintf( 'Using %d map files: %s', count( $paths ), implode( ', ', $paths ) ), 'make-json' );
+		FP_CLI::debug( sprintf( 'Using %d map files: %s', count( $paths ), implode( ', ', $paths ) ), 'make-json' );
 		$maps = array_filter( $paths_or_maps, 'is_array' );
-		WP_CLI::debug( sprintf( 'Using %d inline map objects', count( $maps ) ), 'make-json' );
-		WP_CLI::debug( sprintf( 'Dropping %d invalid values from map argument', count( $paths_or_maps ) - count( $paths ) - count( $maps ) ), 'make-json' );
+		FP_CLI::debug( sprintf( 'Using %d inline map objects', count( $maps ) ), 'make-json' );
+		FP_CLI::debug( sprintf( 'Dropping %d invalid values from map argument', count( $paths_or_maps ) - count( $paths ) - count( $maps ) ), 'make-json' );
 
 		$to_transform = array_map(
 			static function ( $value, $index ) {
@@ -188,13 +188,13 @@ class MakeJsonCommand extends WP_CLI_Command {
 
 		foreach ( $paths as $path ) {
 			if ( ! file_exists( $path ) || is_dir( $path ) ) {
-				WP_CLI::warning( sprintf( 'Map file %s does not exist', $path ) );
+				FP_CLI::warning( sprintf( 'Map file %s does not exist', $path ) );
 				continue;
 			}
 
 			$json = json_decode( file_get_contents( $path ), true );
 			if ( ! is_array( $json ) ) {
-				WP_CLI::warning( sprintf( 'Map file %s invalid', $path ) );
+				FP_CLI::warning( sprintf( 'Map file %s invalid', $path ) );
 				continue;
 			}
 
@@ -222,7 +222,7 @@ class MakeJsonCommand extends WP_CLI_Command {
 				},
 				$json
 			);
-			WP_CLI::debug( sprintf( 'Dropped %d keys from %s', count( $json ) - $key_num, $file ), 'make-json' );
+			FP_CLI::debug( sprintf( 'Dropped %d keys from %s', count( $json ) - $key_num, $file ), 'make-json' );
 
 			$map = array_merge_recursive( $map, $json );
 		}
@@ -280,7 +280,7 @@ class MakeJsonCommand extends WP_CLI_Command {
 					$mapping[ $source ] = new Translations();
 
 					// phpcs:ignore Squiz.PHP.CommentedOutCode.Found -- Provide code that is meant to be used once the bug is fixed.
-					// See https://core.trac.wordpress.org/ticket/45441
+					// See https://core.trac.finpress.org/ticket/45441
 					// $mapping[ $source ]->setDomain( $translations->getDomain() );
 
 					$mapping[ $source ]->setHeader( 'Language', $translations->getLanguage() );
@@ -375,7 +375,7 @@ class MakeJsonCommand extends WP_CLI_Command {
 			);
 
 			if ( ! $success ) {
-				WP_CLI::warning( sprintf( 'Could not create file %s', basename( $destination_file, '.json' ) ) );
+				FP_CLI::warning( sprintf( 'Could not create file %s', basename( $destination_file, '.json' ) ) );
 
 				continue;
 			}

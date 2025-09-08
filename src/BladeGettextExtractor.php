@@ -1,6 +1,6 @@
 <?php
 
-namespace WP_CLI\I18n;
+namespace FP_CLI\I18n;
 
 use eftec\bladeone\BladeOne;
 

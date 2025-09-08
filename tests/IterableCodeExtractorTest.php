@@ -1,10 +1,10 @@
 <?php
 
-namespace WP_CLI\I18n\Tests;
+namespace FP_CLI\I18n\Tests;
 
 use PHPUnit\Framework\Attributes\DataProvider;
-use WP_CLI\Tests\TestCase;
-use WP_CLI\Utils;
+use FP_CLI\Tests\TestCase;
+use FP_CLI\Utils;
 
 require_once __DIR__ . '/includes/TestIterableCodeExtractor.php';
 

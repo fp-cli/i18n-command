@@ -1,11 +1,11 @@
 <?php
 
-namespace WP_CLI\I18n\Tests;
+namespace FP_CLI\I18n\Tests;
 
 use Gettext\Translation;
-use WP_CLI\I18n\PotGenerator;
+use FP_CLI\I18n\PotGenerator;
 use Gettext\Translations;
-use WP_CLI\Tests\TestCase;
+use FP_CLI\Tests\TestCase;
 
 class PotGeneratorTest extends TestCase {
 	public function test_adds_correct_amount_of_plural_strings() {

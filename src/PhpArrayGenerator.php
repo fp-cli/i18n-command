@@ -1,6 +1,6 @@
 <?php
 
-namespace WP_CLI\I18n;
+namespace FP_CLI\I18n;
 
 use Gettext\Generators\PhpArray;
 use Gettext\Translation;
@@ -9,7 +9,7 @@ use Gettext\Translations;
 /**
  * PHP array file generator.
  *
- * Returns output in the form WordPress uses.
+ * Returns output in the form FinPress uses.
  */
 class PhpArrayGenerator extends PhpArray {
 	public static $options = [

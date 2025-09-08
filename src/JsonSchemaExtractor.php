@@ -1,11 +1,11 @@
 <?php
 
-namespace WP_CLI\I18n;
+namespace FP_CLI\I18n;
 
 use Gettext\Extractors\Extractor;
 use Gettext\Translations;
-use WP_CLI;
-use WP_CLI\Utils;
+use FP_CLI;
+use FP_CLI\Utils;
 
 class JsonSchemaExtractor extends Extractor {
 	use IterableCodeExtractor;
@@ -15,7 +15,7 @@ class JsonSchemaExtractor extends Extractor {
 	 *
 	 * @var string
 	 */
-	const THEME_JSON_SOURCE = 'https://develop.svn.wordpress.org/trunk/src/wp-includes/theme-i18n.json';
+	const THEME_JSON_SOURCE = 'https://develop.svn.finpress.org/trunk/src/fp-includes/theme-i18n.json';
 
 	/**
 	 * Fallback theme-18n.json file path.
@@ -29,7 +29,7 @@ class JsonSchemaExtractor extends Extractor {
 	 *
 	 * @var string
 	 */
-	const BLOCK_JSON_SOURCE = 'https://develop.svn.wordpress.org/trunk/src/wp-includes/block-i18n.json';
+	const BLOCK_JSON_SOURCE = 'https://develop.svn.finpress.org/trunk/src/fp-includes/block-i18n.json';
 
 	/**
 	 * Fallback block-18n.json file path.
@@ -59,14 +59,14 @@ class JsonSchemaExtractor extends Extractor {
 		$json = self::remote_get( $schema );
 
 		if ( empty( $json ) ) {
-			WP_CLI::debug( 'Remote file could not be accessed, will use local file as fallback', 'make-pot' );
+			FP_CLI::debug( 'Remote file could not be accessed, will use local file as fallback', 'make-pot' );
 			$json = file_get_contents( $fallback );
 		}
 
 		$file_structure = json_decode( $json, false );
 
 		if ( JSON_ERROR_NONE !== json_last_error() ) {
-			WP_CLI::debug( 'Error when decoding theme-i18n.json file', 'make-pot' );
+			FP_CLI::debug( 'Error when decoding theme-i18n.json file', 'make-pot' );
 			return [];
 		}
 
@@ -84,14 +84,14 @@ class JsonSchemaExtractor extends Extractor {
 	 */
 	public static function fromString( $text, Translations $translations, array $options = [] ) {
 		$file = $options['file'];
-		WP_CLI::debug( "Parsing file {$file}", 'make-pot' );
+		FP_CLI::debug( "Parsing file {$file}", 'make-pot' );
 
 		$schema = self::load_schema( $options['schema'], $options['schemaFallback'] );
 
 		$json = json_decode( $text, true );
 
 		if ( null === $json ) {
-			WP_CLI::debug(
+			FP_CLI::debug(
 				sprintf(
 					'Could not parse file %1$s: error code %2$s',
 					$file,
@@ -176,7 +176,7 @@ class JsonSchemaExtractor extends Extractor {
 			|| 200 > (int) $response->status_code
 			|| 300 <= (int) $response->status_code
 		) {
-			WP_CLI::debug( "Failed to download from URL {$url}", 'make-pot' );
+			FP_CLI::debug( "Failed to download from URL {$url}", 'make-pot' );
 			return '';
 		}
 

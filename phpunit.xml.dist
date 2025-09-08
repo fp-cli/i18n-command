@@ -13,7 +13,7 @@
 		 colors="true"
 		 verbose="true">
 	<testsuites>
-		<testsuite name="wp-cli/i18n-command tests">
+		<testsuite name="fp-cli/i18n-command tests">
 			<directory suffix="Test.php">tests</directory>
 		</testsuite>
 	</testsuites>

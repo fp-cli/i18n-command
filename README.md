@@ -1,9 +1,9 @@
-wp-cli/i18n-command
+fp-cli/i18n-command
 ===================
 
-Provides internationalization tools for WordPress projects.
+Provides internationalization tools for FinPress projects.
 
-[![Testing](https://github.com/wp-cli/i18n-command/actions/workflows/testing.yml/badge.svg)](https://github.com/wp-cli/i18n-command/actions/workflows/testing.yml)
+[![Testing](https://github.com/fp-cli/i18n-command/actions/workflows/testing.yml/badge.svg)](https://github.com/fp-cli/i18n-command/actions/workflows/testing.yml)
 
 Quick links: [Using](#using) | [Installing](#installing) | [Contributing](#contributing) | [Support](#support)
 
@@ -11,27 +11,27 @@ Quick links: [Using](#using) | [Installing](#installing) | [Contributing](#contr
 
 This package implements the following commands:
 
-### wp i18n
+### fp i18n
 
-Provides internationalization tools for WordPress projects.
+Provides internationalization tools for FinPress projects.
 
 ~~~
-wp i18n
+fp i18n
 ~~~
 
 **EXAMPLES**
 
-    # Create a POT file for the WordPress plugin/theme in the current directory
-    $ wp i18n make-pot . languages/my-plugin.pot
+    # Create a POT file for the FinPress plugin/theme in the current directory
+    $ fp i18n make-pot . languages/my-plugin.pot
 
 
 
-### wp i18n make-pot
+### fp i18n make-pot
 
-Create a POT file for a WordPress project.
+Create a POT file for a FinPress project.
 
 ~~~
-wp i18n make-pot <source> [<destination>] [--slug=<slug>] [--domain=<domain>] [--ignore-domain] [--merge[=<paths>]] [--subtract=<paths>] [--subtract-and-merge] [--include=<paths>] [--exclude=<paths>] [--headers=<headers>] [--location] [--skip-js] [--skip-php] [--skip-blade] [--skip-block-json] [--skip-theme-json] [--skip-audit] [--file-comment=<file-comment>] [--package-name=<name>]
+fp i18n make-pot <source> [<destination>] [--slug=<slug>] [--domain=<domain>] [--ignore-domain] [--merge[=<paths>]] [--subtract=<paths>] [--subtract-and-merge] [--include=<paths>] [--exclude=<paths>] [--headers=<headers>] [--location] [--skip-js] [--skip-php] [--skip-blade] [--skip-block-json] [--skip-theme-json] [--skip-audit] [--file-comment=<file-comment>] [--package-name=<name>]
 ~~~
 
 Scans PHP, Blade-PHP and JavaScript files for translatable strings, as well as theme stylesheets and plugin files
@@ -113,7 +113,7 @@ if the source directory is detected as either a plugin or theme.
 
 	[--file-comment=<file-comment>]
 		String that should be added as a comment to the top of the resulting POT file.
-		By default, a copyright comment is added for WordPress plugins and themes in the following manner:
+		By default, a copyright comment is added for FinPress plugins and themes in the following manner:
 
      ```
      Copyright (C) 2018 Example Plugin Author
@@ -134,30 +134,30 @@ if the source directory is detected as either a plugin or theme.
 
 **EXAMPLES**
 
-    # Create a POT file for the WordPress plugin/theme in the current directory.
-    $ wp i18n make-pot . languages/my-plugin.pot
+    # Create a POT file for the FinPress plugin/theme in the current directory.
+    $ fp i18n make-pot . languages/my-plugin.pot
 
-    # Create a POT file for the continents and cities list in WordPress core.
-    $ wp i18n make-pot . continents-and-cities.pot --include="wp-admin/includes/continents-cities.php" --ignore-domain
+    # Create a POT file for the continents and cities list in FinPress core.
+    $ fp i18n make-pot . continents-and-cities.pot --include="fp-admin/includes/continents-cities.php" --ignore-domain
 
-    # Create a POT file for the WordPress theme in the current directory with custom headers.
-    $ wp i18n make-pot . languages/my-theme.pot --headers='{"Report-Msgid-Bugs-To":"https://github.com/theme-author/my-theme/","POT-Creation-Date":""}'
+    # Create a POT file for the FinPress theme in the current directory with custom headers.
+    $ fp i18n make-pot . languages/my-theme.pot --headers='{"Report-Msgid-Bugs-To":"https://github.com/theme-author/my-theme/","POT-Creation-Date":""}'
 
 
 
-### wp i18n make-json
+### fp i18n make-json
 
 Extract JavaScript strings from PO files and add them to individual JSON files.
 
 ~~~
-wp i18n make-json <source> [<destination>] [--domain=<domain>] [--extensions=<extensions>] [--purge] [--update-mo-files] [--pretty-print] [--use-map=<paths_or_maps>]
+fp i18n make-json <source> [<destination>] [--domain=<domain>] [--extensions=<extensions>] [--purge] [--update-mo-files] [--pretty-print] [--use-map=<paths_or_maps>]
 ~~~
 
-For JavaScript internationalization purposes, WordPress requires translations to be split up into
+For JavaScript internationalization purposes, FinPress requires translations to be split up into
 one Jed-formatted JSON file per JavaScript source file.
 
-See https://make.wordpress.org/core/2018/11/09/new-javascript-i18n-support-in-wordpress/ to learn more
-about WordPress JavaScript internationalization.
+See https://make.finpress.org/core/2018/11/09/new-javascript-i18n-support-in-finpress/ to learn more
+about FinPress JavaScript internationalization.
 
 **OPTIONS**
 
@@ -190,28 +190,28 @@ about WordPress JavaScript internationalization.
 **EXAMPLES**
 
     # Create JSON files for all PO files in the languages directory
-    $ wp i18n make-json languages
+    $ fp i18n make-json languages
 
     # Create JSON files for my-plugin-de_DE.po and leave the PO file untouched.
-    $ wp i18n make-json my-plugin-de_DE.po /tmp --no-purge
+    $ fp i18n make-json my-plugin-de_DE.po /tmp --no-purge
 
     # Create JSON files with mapping
-    $ wp i18n make-json languages --use-map=build/map.json
+    $ fp i18n make-json languages --use-map=build/map.json
 
     # Create JSON files with multiple mappings
-    $ wp i18n make-json languages '--use-map=["build/map.json","build/map2.json"]'
+    $ fp i18n make-json languages '--use-map=["build/map.json","build/map2.json"]'
 
     # Create JSON files with object mapping
-    $ wp i18n make-json languages '--use-map={"source/index.js":"build/index.js"}'
+    $ fp i18n make-json languages '--use-map={"source/index.js":"build/index.js"}'
 
 
 
-### wp i18n make-mo
+### fp i18n make-mo
 
 Create MO files from PO files.
 
 ~~~
-wp i18n make-mo <source> [<destination>]
+fp i18n make-mo <source> [<destination>]
 ~~~
 
 **OPTIONS**
@@ -225,22 +225,22 @@ wp i18n make-mo <source> [<destination>]
 **EXAMPLES**
 
     # Create MO files for all PO files in the current directory.
-    $ wp i18n make-mo .
+    $ fp i18n make-mo .
 
     # Create a MO file from a single PO file in a specific directory.
-    $ wp i18n make-mo example-plugin-de_DE.po languages
+    $ fp i18n make-mo example-plugin-de_DE.po languages
 
     # Create a MO file from a single PO file to a specific file destination
-    $ wp i18n make-mo example-plugin-de_DE.po languages/bar.mo
+    $ fp i18n make-mo example-plugin-de_DE.po languages/bar.mo
 
 
 
-### wp i18n make-php
+### fp i18n make-php
 
 Create PHP files from PO files.
 
 ~~~
-wp i18n make-php <source> [<destination>]
+fp i18n make-php <source> [<destination>]
 ~~~
 
 **OPTIONS**
@@ -254,21 +254,21 @@ wp i18n make-php <source> [<destination>]
 **EXAMPLES**
 
     # Create PHP files for all PO files in the current directory.
-    $ wp i18n make-php .
+    $ fp i18n make-php .
     Success: Created 3 files.
 
     # Create a PHP file from a single PO file in a specific directory.
-    $ wp i18n make-php example-plugin-de_DE.po languages
+    $ fp i18n make-php example-plugin-de_DE.po languages
     Success: Created 1 file.
 
 
 
-### wp i18n update-po
+### fp i18n update-po
 
 Update PO files from a POT file.
 
 ~~~
-wp i18n update-po <source> [<destination>]
+fp i18n update-po <source> [<destination>]
 ~~~
 
 This behaves similarly to the [msgmerge](https://www.gnu.org/software/gettext/manual/html_node/msgmerge-Invocation.html) command.
@@ -285,24 +285,24 @@ This behaves similarly to the [msgmerge](https://www.gnu.org/software/gettext/ma
 **EXAMPLES**
 
     # Update all PO files from a POT file in the current directory.
-    $ wp i18n update-po example-plugin.pot
+    $ fp i18n update-po example-plugin.pot
     Success: Updated 3 files.
 
     # Update a PO file from a POT file.
-    $ wp i18n update-po example-plugin.pot example-plugin-de_DE.po
+    $ fp i18n update-po example-plugin.pot example-plugin-de_DE.po
     Success: Updated 1 file.
 
     # Update all PO files in a given directory from a POT file.
-    $ wp i18n update-po example-plugin.pot languages
+    $ fp i18n update-po example-plugin.pot languages
     Success: Updated 2 files.
 
 ## Installing
 
-This package is included with WP-CLI itself, no additional installation necessary.
+This package is included with FP-CLI itself, no additional installation necessary.
 
-To install the latest version of this package over what's included in WP-CLI, run:
+To install the latest version of this package over what's included in FP-CLI, run:
 
-    wp package install git@github.com:wp-cli/i18n-command.git
+    fp package install git@github.com:fp-cli/i18n-command.git
 
 ## Contributing
 
@@ -310,25 +310,25 @@ We appreciate you taking the initiative to contribute to this project.
 
 Contributing isn’t limited to just code. We encourage you to contribute in the way that best fits your abilities, by writing tutorials, giving a demo at your local meetup, helping other users with their support questions, or revising our documentation.
 
-For a more thorough introduction, [check out WP-CLI's guide to contributing](https://make.wordpress.org/cli/handbook/contributing/). This package follows those policy and guidelines.
+For a more thorough introduction, [check out FP-CLI's guide to contributing](https://make.finpress.org/cli/handbook/contributing/). This package follows those policy and guidelines.
 
 ### Reporting a bug
 
 Think you’ve found a bug? We’d love for you to help us get it fixed.
 
-Before you create a new issue, you should [search existing issues](https://github.com/wp-cli/i18n-command/issues?q=label%3Abug%20) to see if there’s an existing resolution to it, or if it’s already been fixed in a newer version.
+Before you create a new issue, you should [search existing issues](https://github.com/fp-cli/i18n-command/issues?q=label%3Abug%20) to see if there’s an existing resolution to it, or if it’s already been fixed in a newer version.
 
-Once you’ve done a bit of searching and discovered there isn’t an open or fixed issue for your bug, please [create a new issue](https://github.com/wp-cli/i18n-command/issues/new). Include as much detail as you can, and clear steps to reproduce if possible. For more guidance, [review our bug report documentation](https://make.wordpress.org/cli/handbook/bug-reports/).
+Once you’ve done a bit of searching and discovered there isn’t an open or fixed issue for your bug, please [create a new issue](https://github.com/fp-cli/i18n-command/issues/new). Include as much detail as you can, and clear steps to reproduce if possible. For more guidance, [review our bug report documentation](https://make.finpress.org/cli/handbook/bug-reports/).
 
 ### Creating a pull request
 
-Want to contribute a new feature? Please first [open a new issue](https://github.com/wp-cli/i18n-command/issues/new) to discuss whether the feature is a good fit for the project.
+Want to contribute a new feature? Please first [open a new issue](https://github.com/fp-cli/i18n-command/issues/new) to discuss whether the feature is a good fit for the project.
 
-Once you've decided to commit the time to seeing your pull request through, [please follow our guidelines for creating a pull request](https://make.wordpress.org/cli/handbook/pull-requests/) to make sure it's a pleasant experience. See "[Setting up](https://make.wordpress.org/cli/handbook/pull-requests/#setting-up)" for details specific to working on this package locally.
+Once you've decided to commit the time to seeing your pull request through, [please follow our guidelines for creating a pull request](https://make.finpress.org/cli/handbook/pull-requests/) to make sure it's a pleasant experience. See "[Setting up](https://make.finpress.org/cli/handbook/pull-requests/#setting-up)" for details specific to working on this package locally.
 
 ## Support
 
-GitHub issues aren't for general support questions, but there are other venues you can try: https://wp-cli.org/#support
+GitHub issues aren't for general support questions, but there are other venues you can try: https://fp-cli.org/#support
 
 
-*This README.md is generated dynamically from the project's codebase using `wp scaffold package-readme` ([doc](https://github.com/wp-cli/scaffold-package-command#wp-scaffold-package-readme)). To suggest changes, please submit a pull request against the corresponding part of the codebase.*
+*This README.md is generated dynamically from the project's codebase using `fp scaffold package-readme` ([doc](https://github.com/fp-cli/scaffold-package-command#fp-scaffold-package-readme)). To suggest changes, please submit a pull request against the corresponding part of the codebase.*

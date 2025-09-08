@@ -1,6 +1,6 @@
 <?php
 
-namespace WP_CLI\I18n;
+namespace FP_CLI\I18n;
 
 use Gettext\Translation;
 use Gettext\Translations;
@@ -8,8 +8,8 @@ use RecursiveCallbackFilterIterator;
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
 use SplFileInfo;
-use WP_CLI;
-use WP_CLI\Utils;
+use FP_CLI;
+use FP_CLI\Utils;
 
 trait IterableCodeExtractor {
 
@@ -23,8 +23,8 @@ trait IterableCodeExtractor {
 	 * @param array        $options      {
 	 *     Optional. An array of options passed down to static::fromString()
 	 *
-	 *     @type bool  $wpExtractTemplates  Extract 'Template Name' headers in theme files. Default 'false'.
-	 *     @type bool  $wpExtractPatterns   Extract 'Title' and 'Description' headers in pattern files. Default 'false'.
+	 *     @type bool  $fpExtractTemplates  Extract 'Template Name' headers in theme files. Default 'false'.
+	 *     @type bool  $fpExtractPatterns   Extract 'Title' and 'Description' headers in pattern files. Default 'false'.
 	 *     @type array $restrictFileNames   Skip all files which are not included in this array.
 	 *     @type array $restrictDirectories Skip all directories which are not included in this array.
 	 * }
@@ -55,7 +55,7 @@ trait IterableCodeExtractor {
 			$text = file_get_contents( $file );
 
 			if ( ! $text ) {
-				WP_CLI::debug(
+				FP_CLI::debug(
 					sprintf(
 						'Could not load file %1s',
 						$file
@@ -66,7 +66,7 @@ trait IterableCodeExtractor {
 				continue;
 			}
 
-			if ( ! empty( $options['wpExtractTemplates'] ) ) {
+			if ( ! empty( $options['fpExtractTemplates'] ) ) {
 				$headers = FileDataExtractor::get_file_data_from_string( $text, [ 'Template Name' => 'Template Name' ] );
 
 				if ( ! empty( $headers['Template Name'] ) ) {
@@ -78,7 +78,7 @@ trait IterableCodeExtractor {
 			}
 
 			// Patterns are only supported when in a top-level patterns/ folder.
-			if ( ! empty( $options['wpExtractPatterns'] ) && 0 === strpos( $options['file'], 'patterns/' ) ) {
+			if ( ! empty( $options['fpExtractPatterns'] ) && 0 === strpos( $options['file'], 'patterns/' ) ) {
 				$headers = FileDataExtractor::get_file_data_from_string(
 					$text,
 					[
@@ -114,7 +114,7 @@ trait IterableCodeExtractor {
 	 * @param array        $options      {
 	 *     Optional. An array of options passed down to static::fromString()
 	 *
-	 *     @type bool $wpExtractTemplates Extract 'Template Name' headers in theme files. Default 'false'.
+	 *     @type bool $fpExtractTemplates Extract 'Template Name' headers in theme files. Default 'false'.
 	 *     @type array $exclude           A list of path to exclude. Default [].
 	 *     @type array $extensions        A list of extensions to process. Default [].
 	 * }

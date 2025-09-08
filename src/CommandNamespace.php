@@ -1,18 +1,18 @@
 <?php
 
-namespace WP_CLI\I18n;
+namespace FP_CLI\I18n;
 
-use WP_CLI\Dispatcher\CommandNamespace as BaseCommandNamespace;
+use FP_CLI\Dispatcher\CommandNamespace as BaseCommandNamespace;
 
 /**
- * Provides internationalization tools for WordPress projects.
+ * Provides internationalization tools for FinPress projects.
  *
  * ## EXAMPLES
  *
- *     # Create a POT file for the WordPress plugin/theme in the current directory
- *     $ wp i18n make-pot . languages/my-plugin.pot
+ *     # Create a POT file for the FinPress plugin/theme in the current directory
+ *     $ fp i18n make-pot . languages/my-plugin.pot
  *
- * @when before_wp_load
+ * @when before_fp_load
  */
 class CommandNamespace extends BaseCommandNamespace {
 }

@@ -1,6 +1,6 @@
 <?php
 
-namespace WP_CLI\I18n;
+namespace FP_CLI\I18n;
 
 class FileDataExtractor {
 	/**
@@ -57,7 +57,7 @@ class FileDataExtractor {
 	}
 
 	/**
-	 * Strip close comment and close php tags from file headers used by WP.
+	 * Strip close comment and close php tags from file headers used by FP.
 	 *
 	 * @see _cleanup_header_comment()
 	 *

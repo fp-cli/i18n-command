@@ -1,6 +1,6 @@
 <?php
 
-namespace WP_CLI\I18n;
+namespace FP_CLI\I18n;
 
 use Gettext\Utils\PhpFunctionsScanner as GettextPhpFunctionsScanner;
 
@@ -60,7 +60,7 @@ class PhpFunctionsScanner extends GettextPhpFunctionsScanner {
 
 				default:
 					// Should never happen.
-					\WP_CLI::error( sprintf( "Internal error: unknown function map '%s' for '%s'.", $functions[ $name ], $name ) );
+					\FP_CLI::error( sprintf( "Internal error: unknown function map '%s' for '%s'.", $functions[ $name ], $name ) );
 			}
 
 			if ( '' === (string) $original ) {
