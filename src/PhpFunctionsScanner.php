@@ -1,6 +1,6 @@
 <?php
 
-namespace FP_CLI\I18n;
+namespace FIN_CLI\I18n;
 
 use Gettext\Utils\PhpFunctionsScanner as GettextPhpFunctionsScanner;
 
@@ -60,7 +60,7 @@ class PhpFunctionsScanner extends GettextPhpFunctionsScanner {
 
 				default:
 					// Should never happen.
-					\FP_CLI::error( sprintf( "Internal error: unknown function map '%s' for '%s'.", $functions[ $name ], $name ) );
+					\FIN_CLI::error( sprintf( "Internal error: unknown function map '%s' for '%s'.", $functions[ $name ], $name ) );
 			}
 
 			if ( '' === (string) $original ) {

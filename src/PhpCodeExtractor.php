@@ -1,11 +1,11 @@
 <?php
 
-namespace FP_CLI\I18n;
+namespace FIN_CLI\I18n;
 
 use Exception;
 use Gettext\Extractors\PhpCode;
 use Gettext\Translations;
-use FP_CLI;
+use FIN_CLI;
 
 final class PhpCodeExtractor extends PhpCode {
 	use IterableCodeExtractor;
@@ -43,18 +43,18 @@ final class PhpCodeExtractor extends PhpCode {
 		],
 	];
 
-	protected static $functionsScannerClass = 'FP_CLI\I18n\PhpFunctionsScanner';
+	protected static $functionsScannerClass = 'FIN_CLI\I18n\PhpFunctionsScanner';
 
 	/**
 	 * {@inheritdoc}
 	 */
 	public static function fromString( $text, Translations $translations, array $options = [] ) {
-		FP_CLI::debug( "Parsing file {$options['file']}", 'make-pot' );
+		FIN_CLI::debug( "Parsing file {$options['file']}", 'make-pot' );
 
 		try {
 			self::fromStringMultiple( $text, [ $translations ], $options );
 		} catch ( Exception $exception ) {
-			FP_CLI::debug(
+			FIN_CLI::debug(
 				sprintf(
 					'Could not parse file %1$s: %2$s',
 					$options['file'],

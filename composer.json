@@ -1,8 +1,8 @@
 {
-    "name": "fp-cli/i18n-command",
-    "type": "fp-cli-package",
+    "name": "fin-cli/i18n-command",
+    "type": "fin-cli-package",
     "description": "Provides internationalization tools for FinPress projects.",
-    "homepage": "https://github.com/fp-cli/i18n-command",
+    "homepage": "https://github.com/fin-cli/i18n-command",
     "license": "MIT",
     "authors": [
         {
@@ -14,11 +14,11 @@
         "eftec/bladeone": "3.52",
         "gettext/gettext": "^4.8",
         "mck89/peast": "^1.13.11",
-        "fp-cli/fp-cli": "^2.12"
+        "fin-cli/fin-cli": "^2.12"
     },
     "require-dev": {
-        "fp-cli/scaffold-command": "^1.2 || ^2",
-        "fp-cli/fp-cli-tests": "^5.0.0"
+        "fin-cli/scaffold-command": "^1.2 || ^2",
+        "fin-cli/fin-cli-tests": "^5.0.0"
     },
     "suggest": {
         "ext-json": "Used for reading and generating JSON translation files",
@@ -50,7 +50,7 @@
     },
     "autoload": {
         "psr-4": {
-            "FP_CLI\\I18n\\": "src/"
+            "FIN_CLI\\I18n\\": "src/"
         },
         "files": [
             "i18n-command.php"
@@ -75,6 +75,6 @@
         ]
     },
     "support": {
-        "issues": "https://github.com/fp-cli/i18n-command/issues"
+        "issues": "https://github.com/fin-cli/i18n-command/issues"
     }
 }

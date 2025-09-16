@@ -1,10 +1,10 @@
 Feature: Generate a POT file of a FinPress project
 
   Background:
-    Given a FP install
+    Given a FIN install
 
   Scenario: Bail for invalid source directories
-    When I try `fp i18n make-pot foo bar/baz.pot`
+    When I try `fin i18n make-pot foo bar/baz.pot`
     Then STDERR should contain:
       """
       Error: Not a valid source directory.
@@ -12,55 +12,55 @@ Feature: Generate a POT file of a FinPress project
     And the return code should be 1
 
   Scenario: Generates a POT file by default
-    When I run `fp scaffold plugin hello-world`
-    Then the fp-content/plugins/hello-world directory should exist
-    And the fp-content/plugins/hello-world/hello-world.php file should exist
+    When I run `fin scaffold plugin hello-world`
+    Then the fin-content/plugins/hello-world directory should exist
+    And the fin-content/plugins/hello-world/hello-world.php file should exist
 
-    When I run `fp i18n make-pot fp-content/plugins/hello-world fp-content/plugins/hello-world/languages/hello-world.pot`
+    When I run `fin i18n make-pot fin-content/plugins/hello-world fin-content/plugins/hello-world/languages/hello-world.pot`
     Then STDOUT should be:
       """
       Plugin file detected.
       Success: POT file successfully generated.
       """
     And STDERR should be empty
-    And the fp-content/plugins/hello-world/languages/hello-world.pot file should exist
+    And the fin-content/plugins/hello-world/languages/hello-world.pot file should exist
 
   Scenario: Does include file headers.
-    When I run `fp scaffold plugin hello-world --plugin_name="Hello World" --plugin_author="John Doe" --plugin_author_uri="https://example.com" --plugin_uri="https://foo.example.com"`
-    Then the fp-content/plugins/hello-world directory should exist
-    And the fp-content/plugins/hello-world/hello-world.php file should exist
+    When I run `fin scaffold plugin hello-world --plugin_name="Hello World" --plugin_author="John Doe" --plugin_author_uri="https://example.com" --plugin_uri="https://foo.example.com"`
+    Then the fin-content/plugins/hello-world directory should exist
+    And the fin-content/plugins/hello-world/hello-world.php file should exist
 
-    When I run `fp i18n make-pot fp-content/plugins/hello-world fp-content/plugins/hello-world/languages/hello-world.pot`
-    Then the fp-content/plugins/hello-world/languages/hello-world.pot file should exist
+    When I run `fin i18n make-pot fin-content/plugins/hello-world fin-content/plugins/hello-world/languages/hello-world.pot`
+    Then the fin-content/plugins/hello-world/languages/hello-world.pot file should exist
     And STDOUT should be:
       """
       Plugin file detected.
       Success: POT file successfully generated.
       """
     And STDERR should be empty
-    And the fp-content/plugins/hello-world/languages/hello-world.pot file should exist
-    And the fp-content/plugins/hello-world/languages/hello-world.pot file should contain:
+    And the fin-content/plugins/hello-world/languages/hello-world.pot file should exist
+    And the fin-content/plugins/hello-world/languages/hello-world.pot file should contain:
       """
       msgid "Hello World"
       """
-    And the fp-content/plugins/hello-world/languages/hello-world.pot file should contain:
+    And the fin-content/plugins/hello-world/languages/hello-world.pot file should contain:
       """
       msgid "John Doe"
       """
-    And the fp-content/plugins/hello-world/languages/hello-world.pot file should contain:
+    And the fin-content/plugins/hello-world/languages/hello-world.pot file should contain:
       """
       msgid "https://example.com"
       """
-    And the fp-content/plugins/hello-world/languages/hello-world.pot file should contain:
+    And the fin-content/plugins/hello-world/languages/hello-world.pot file should contain:
       """
       msgid "https://foo.example.com"
       """
 
   Scenario: Does not include empty file headers.
-    When I run `fp scaffold plugin hello-world --plugin_description=""`
-    And I run `fp i18n make-pot fp-content/plugins/hello-world fp-content/plugins/hello-world/languages/hello-world.pot`
-    Then the fp-content/plugins/hello-world/languages/hello-world.pot file should exist
-    And the fp-content/plugins/hello-world/languages/hello-world.pot file should not contain:
+    When I run `fin scaffold plugin hello-world --plugin_description=""`
+    And I run `fin i18n make-pot fin-content/plugins/hello-world fin-content/plugins/hello-world/languages/hello-world.pot`
+    Then the fin-content/plugins/hello-world/languages/hello-world.pot file should exist
+    And the fin-content/plugins/hello-world/languages/hello-world.pot file should not contain:
       """
       Description of the plugin
       """
@@ -84,7 +84,7 @@ Feature: Generate a POT file of a FinPress project
        */
       """
 
-    When I try `fp i18n make-pot foo-plugin foo-plugin.pot`
+    When I try `fin i18n make-pot foo-plugin foo-plugin.pot`
     Then the foo-plugin.pot file should exist
     And the foo-plugin.pot file should contain:
       """
@@ -100,13 +100,13 @@ Feature: Generate a POT file of a FinPress project
       """
 
   Scenario: Adds copyright comments
-    When I run `fp scaffold plugin hello-world`
+    When I run `fin scaffold plugin hello-world`
     And I run `date +"%Y"`
     Then STDOUT should not be empty
     And save STDOUT as {YEAR}
 
-    When I run `fp i18n make-pot fp-content/plugins/hello-world fp-content/plugins/hello-world/languages/hello-world.pot`
-    Then the fp-content/plugins/hello-world/languages/hello-world.pot file should contain:
+    When I run `fin i18n make-pot fin-content/plugins/hello-world fin-content/plugins/hello-world/languages/hello-world.pot`
+    Then the fin-content/plugins/hello-world/languages/hello-world.pot file should contain:
       """
       # Copyright (C) {YEAR} YOUR NAME HERE
       # This file is distributed under the same license as the Hello World plugin.
@@ -134,69 +134,69 @@ Feature: Generate a POT file of a FinPress project
 
       """
 
-    When I run `fp i18n make-pot foo-plugin foo-plugin.pot`
+    When I run `fin i18n make-pot foo-plugin foo-plugin.pot`
     Then the foo-plugin.pot file should contain:
       """
       # This file is distributed under the GPL-2.0+.
       """
 
   Scenario: Sets Project-Id-Version
-    When I run `fp scaffold plugin hello-world`
-    And I run `fp i18n make-pot fp-content/plugins/hello-world fp-content/plugins/hello-world/languages/hello-world.pot`
-    Then the fp-content/plugins/hello-world/languages/hello-world.pot file should contain:
+    When I run `fin scaffold plugin hello-world`
+    And I run `fin i18n make-pot fin-content/plugins/hello-world fin-content/plugins/hello-world/languages/hello-world.pot`
+    Then the fin-content/plugins/hello-world/languages/hello-world.pot file should contain:
       """
       "Project-Id-Version: Hello World 0.1.0\n"
       """
 
   Scenario: Sets Report-Msgid-Bugs-To
-    When I run `fp scaffold plugin hello-world`
-    And I run `fp i18n make-pot fp-content/plugins/hello-world fp-content/plugins/hello-world/languages/hello-world.pot`
-    Then the fp-content/plugins/hello-world/languages/hello-world.pot file should contain:
+    When I run `fin scaffold plugin hello-world`
+    And I run `fin i18n make-pot fin-content/plugins/hello-world fin-content/plugins/hello-world/languages/hello-world.pot`
+    Then the fin-content/plugins/hello-world/languages/hello-world.pot file should contain:
       """
       "Report-Msgid-Bugs-To: https://finpress.org/support/plugin/hello-world\n"
       """
 
   Scenario: Sets custom Report-Msgid-Bugs-To
-    When I run `fp scaffold plugin hello-world`
-    And I run `fp i18n make-pot fp-content/plugins/hello-world fp-content/plugins/hello-world/languages/hello-world.pot --headers='{"Report-Msgid-Bugs-To":"https://github.com/hello-world/hello-world/"}'`
-    Then the fp-content/plugins/hello-world/languages/hello-world.pot file should contain:
+    When I run `fin scaffold plugin hello-world`
+    And I run `fin i18n make-pot fin-content/plugins/hello-world fin-content/plugins/hello-world/languages/hello-world.pot --headers='{"Report-Msgid-Bugs-To":"https://github.com/hello-world/hello-world/"}'`
+    Then the fin-content/plugins/hello-world/languages/hello-world.pot file should contain:
       """
       "Report-Msgid-Bugs-To: https://github.com/hello-world/hello-world/\n"
       """
-    And the fp-content/plugins/hello-world/languages/hello-world.pot file should not contain:
+    And the fin-content/plugins/hello-world/languages/hello-world.pot file should not contain:
       """
       "Report-Msgid-Bugs-To: https://finpress.org/support/plugin/hello-world\n"
       """
 
   Scenario: Sets custom header
-    When I run `fp scaffold plugin hello-world`
-    And I run `fp i18n make-pot fp-content/plugins/hello-world fp-content/plugins/hello-world/languages/hello-world.pot --headers='{"X-Poedit-Basepath":".."}'`
-    Then the fp-content/plugins/hello-world/languages/hello-world.pot file should contain:
+    When I run `fin scaffold plugin hello-world`
+    And I run `fin i18n make-pot fin-content/plugins/hello-world fin-content/plugins/hello-world/languages/hello-world.pot --headers='{"X-Poedit-Basepath":".."}'`
+    Then the fin-content/plugins/hello-world/languages/hello-world.pot file should contain:
       """
       "X-Poedit-Basepath: ..\n"
       """
 
   Scenario: Sets a placeholder PO-Revision-Date header
-    When I run `fp scaffold plugin hello-world`
-    And I run `fp i18n make-pot fp-content/plugins/hello-world fp-content/plugins/hello-world/languages/hello-world.pot`
-    Then the fp-content/plugins/hello-world/languages/hello-world.pot file should contain:
+    When I run `fin scaffold plugin hello-world`
+    And I run `fin i18n make-pot fin-content/plugins/hello-world fin-content/plugins/hello-world/languages/hello-world.pot`
+    Then the fin-content/plugins/hello-world/languages/hello-world.pot file should contain:
       """
       "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
       """
 
   Scenario: Sets the last translator and the language team
-    When I run `fp scaffold plugin hello-world`
-    And I run `fp i18n make-pot fp-content/plugins/hello-world fp-content/plugins/hello-world/languages/hello-world.pot`
-    Then the fp-content/plugins/hello-world/languages/hello-world.pot file should contain:
+    When I run `fin scaffold plugin hello-world`
+    And I run `fin i18n make-pot fin-content/plugins/hello-world fin-content/plugins/hello-world/languages/hello-world.pot`
+    Then the fin-content/plugins/hello-world/languages/hello-world.pot file should contain:
       """
       "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
       "Language-Team: LANGUAGE <LL@li.org>\n"
       """
 
   Scenario: Sets the generator header
-    When I run `fp scaffold plugin hello-world`
-    And I run `fp i18n make-pot fp-content/plugins/hello-world fp-content/plugins/hello-world/languages/hello-world.pot`
-    Then the contents of the fp-content/plugins/hello-world/languages/hello-world.pot file should match /X-Generator:\s/
+    When I run `fin scaffold plugin hello-world`
+    And I run `fin i18n make-pot fin-content/plugins/hello-world fin-content/plugins/hello-world/languages/hello-world.pot`
+    Then the contents of the fin-content/plugins/hello-world/languages/hello-world.pot file should match /X-Generator:\s/
 
   Scenario: Ignores any other text domain
     Given an empty foo-plugin directory
@@ -223,7 +223,7 @@ Feature: Generate a POT file of a FinPress project
        __( 'bar' );
       """
 
-    When I run `fp i18n make-pot foo-plugin foo-plugin.pot --domain=bar`
+    When I run `fin i18n make-pot foo-plugin foo-plugin.pot --domain=bar`
     Then the foo-plugin.pot file should contain:
       """
       msgid "Foo"
@@ -239,7 +239,7 @@ Feature: Generate a POT file of a FinPress project
 
   Scenario: Bails when no plugin files are found
     Given an empty foo-plugin directory
-    When I try `fp i18n make-pot foo-plugin foo-plugin.pot --debug`
+    When I try `fin i18n make-pot foo-plugin foo-plugin.pot --debug`
     Then STDERR should contain:
       """
       No valid theme stylesheet or plugin file found, treating as a regular project.
@@ -250,7 +250,7 @@ Feature: Generate a POT file of a FinPress project
     And a foo-plugin/foo-plugin.php file:
       """
       """
-    When I try `fp i18n make-pot foo-plugin foo-plugin.pot --debug`
+    When I try `fin i18n make-pot foo-plugin foo-plugin.pot --debug`
     Then STDERR should contain:
       """
       No valid theme stylesheet or plugin file found, treating as a regular project.
@@ -281,7 +281,7 @@ Feature: Generate a POT file of a FinPress project
       __( 'Hello World', 'foo-plugin' );
       """
 
-    When I run `fp i18n make-pot foo-plugin foo-plugin.pot`
+    When I run `fin i18n make-pot foo-plugin foo-plugin.pot`
     Then the foo-plugin.pot file should contain:
       """
       #: foo-plugin.php:15
@@ -292,11 +292,11 @@ Feature: Generate a POT file of a FinPress project
       """
 
   Scenario: Uses the current folder as destination path when none is set.
-    When I run `fp scaffold plugin hello-world`
-    Then the fp-content/plugins/hello-world directory should exist
+    When I run `fin scaffold plugin hello-world`
+    Then the fin-content/plugins/hello-world directory should exist
 
-    When I run `fp i18n make-pot fp-content/plugins/hello-world`
-    Then the fp-content/plugins/hello-world/languages/hello-world.pot file should exist
+    When I run `fin i18n make-pot fin-content/plugins/hello-world`
+    Then the fin-content/plugins/hello-world/languages/hello-world.pot file should exist
 
   Scenario: Uses Domain Path as destination path when none is set.
     Given an empty foo-plugin directory
@@ -317,7 +317,7 @@ Feature: Generate a POT file of a FinPress project
        */
       """
 
-    When I run `fp i18n make-pot foo-plugin`
+    When I run `fin i18n make-pot foo-plugin`
     Then STDOUT should be:
       """
       Plugin file detected.
@@ -349,7 +349,7 @@ Feature: Generate a POT file of a FinPress project
        __( 'Bar Text', 'bar-plugin' );
       """
 
-    When I run `fp i18n make-pot foo-plugin foo-plugin.pot`
+    When I run `fin i18n make-pot foo-plugin foo-plugin.pot`
     Then STDOUT should be:
       """
       Plugin file detected.
@@ -404,12 +404,12 @@ Feature: Generate a POT file of a FinPress project
       __unsupported_func( '__unsupported_func', 'foo-plugin' );
       __( 'wrong-domain', 'wrong-domain' );
 
-      // See https://github.com/fp-cli/i18n-command/issues/344
+      // See https://github.com/fin-cli/i18n-command/issues/344
       \__( '\__', 'foo-plugin' );
       \_e( '\_e', 'foo-plugin' );
       """
 
-    When I run `fp i18n make-pot foo-plugin`
+    When I run `fin i18n make-pot foo-plugin`
     Then STDOUT should be:
       """
       Plugin file detected.
@@ -616,7 +616,7 @@ Feature: Generate a POT file of a FinPress project
       {TAB}__( 'yolo', 'foo-plugin' );
       """
 
-    When I run `fp i18n make-pot foo-plugin`
+    When I run `fin i18n make-pot foo-plugin`
     Then STDOUT should be:
       """
       Plugin file detected.
@@ -680,7 +680,7 @@ Feature: Generate a POT file of a FinPress project
       __( 'Hello World', 'foo-plugin' );
       """
 
-    When I run `fp i18n make-pot foo-plugin`
+    When I run `fin i18n make-pot foo-plugin`
     Then STDOUT should be:
       """
       Plugin file detected.
@@ -698,31 +698,31 @@ Feature: Generate a POT file of a FinPress project
       """
 
   Scenario: Generates a POT file for a child theme with no other files
-    When I run `fp scaffold child-theme foobar --parent_theme=twentyseventeen --theme_name="Foo Bar" --author="Jane Doe" --author_uri="https://example.com" --theme_uri="https://foobar.example.com"`
-    Then the fp-content/themes/foobar directory should exist
-    And the fp-content/themes/foobar/style.css file should exist
+    When I run `fin scaffold child-theme foobar --parent_theme=twentyseventeen --theme_name="Foo Bar" --author="Jane Doe" --author_uri="https://example.com" --theme_uri="https://foobar.example.com"`
+    Then the fin-content/themes/foobar directory should exist
+    And the fin-content/themes/foobar/style.css file should exist
 
-    When I run `fp i18n make-pot fp-content/themes/foobar fp-content/themes/foobar/languages/foobar.pot`
+    When I run `fin i18n make-pot fin-content/themes/foobar fin-content/themes/foobar/languages/foobar.pot`
     Then STDOUT should be:
       """
       Theme stylesheet detected.
       Success: POT file successfully generated.
       """
     And STDERR should be empty
-    And the fp-content/themes/foobar/languages/foobar.pot file should exist
-    And the fp-content/themes/foobar/languages/foobar.pot file should contain:
+    And the fin-content/themes/foobar/languages/foobar.pot file should exist
+    And the fin-content/themes/foobar/languages/foobar.pot file should contain:
       """
       msgid "Foo Bar"
       """
-    And the fp-content/themes/foobar/languages/foobar.pot file should contain:
+    And the fin-content/themes/foobar/languages/foobar.pot file should contain:
       """
       msgid "Jane Doe"
       """
-    And the fp-content/themes/foobar/languages/foobar.pot file should contain:
+    And the fin-content/themes/foobar/languages/foobar.pot file should contain:
       """
       msgid "https://example.com"
       """
-    And the fp-content/themes/foobar/languages/foobar.pot file should contain:
+    And the fin-content/themes/foobar/languages/foobar.pot file should contain:
       """
       msgid "https://foobar.example.com"
       """
@@ -743,7 +743,7 @@ Feature: Generate a POT file of a FinPress project
       __( 'Hello World', 'foo-plugin' );
       """
 
-    When I try `fp i18n make-pot foo-plugin`
+    When I try `fin i18n make-pot foo-plugin`
     Then STDOUT should be:
       """
       Plugin file detected.
@@ -772,7 +772,7 @@ Feature: Generate a POT file of a FinPress project
       __( 'Hello World', 'foo-plugin' );
       """
 
-    When I try `fp i18n make-pot foo-plugin`
+    When I try `fin i18n make-pot foo-plugin`
     Then STDOUT should be:
       """
       Plugin file detected.
@@ -801,7 +801,7 @@ Feature: Generate a POT file of a FinPress project
       __( 'https://example.com', 'foo-plugin' );
       """
 
-    When I try `fp i18n make-pot foo-plugin`
+    When I try `fin i18n make-pot foo-plugin`
     Then STDOUT should be:
       """
       Plugin file detected.
@@ -829,7 +829,7 @@ Feature: Generate a POT file of a FinPress project
 
       """
 
-    When I try `fp i18n make-pot foo-plugin --debug`
+    When I try `fin i18n make-pot foo-plugin --debug`
     Then STDOUT should be:
       """
       Plugin file detected.
@@ -853,7 +853,7 @@ Feature: Generate a POT file of a FinPress project
 
       """
 
-    When I try `fp i18n make-pot foo-plugin --debug`
+    When I try `fin i18n make-pot foo-plugin --debug`
     Then STDOUT should be:
       """
       Plugin file detected.
@@ -880,7 +880,7 @@ Feature: Generate a POT file of a FinPress project
 
       """
 
-    When I try `fp i18n make-pot foo-plugin --debug`
+    When I try `fin i18n make-pot foo-plugin --debug`
     Then STDOUT should be:
       """
       Plugin file detected.
@@ -908,7 +908,7 @@ Feature: Generate a POT file of a FinPress project
 
       """
 
-    When I try `fp i18n make-pot foo-plugin --debug`
+    When I try `fin i18n make-pot foo-plugin --debug`
     Then STDOUT should be:
       """
       Plugin file detected.
@@ -936,7 +936,7 @@ Feature: Generate a POT file of a FinPress project
 
       """
 
-    When I try `fp i18n make-pot foo-plugin --debug`
+    When I try `fin i18n make-pot foo-plugin --debug`
     Then STDOUT should be:
       """
       Plugin file detected.
@@ -963,7 +963,7 @@ Feature: Generate a POT file of a FinPress project
       __( 'Hello World', 'foo-plugin' );
       """
 
-    When I try `fp i18n make-pot foo-plugin --debug --skip-audit`
+    When I try `fin i18n make-pot foo-plugin --debug --skip-audit`
     Then STDOUT should be:
       """
       Plugin file detected.
@@ -999,7 +999,7 @@ Feature: Generate a POT file of a FinPress project
        __( 'I am being ignored', 'foo-plugin' );
       """
 
-    When I try `fp i18n make-pot foo-plugin foo-plugin.pot --debug`
+    When I try `fin i18n make-pot foo-plugin foo-plugin.pot --debug`
     Then STDOUT should be:
       """
       Plugin file detected.
@@ -1053,7 +1053,7 @@ Feature: Generate a POT file of a FinPress project
       __( 'I am being ignored', 'foo-plugin' );
       """
 
-    When I run `fp i18n make-pot foo-plugin foo-plugin.pot --exclude=foo,bar`
+    When I run `fin i18n make-pot foo-plugin foo-plugin.pot --exclude=foo,bar`
     Then the foo-plugin.pot file should not contain:
       """
       I am being ignored
@@ -1084,7 +1084,7 @@ Feature: Generate a POT file of a FinPress project
        __( 'I am being ignored', 'foo-plugin' );
       """
 
-    When I run `fp i18n make-pot foo-plugin foo-plugin.pot`
+    When I run `fin i18n make-pot foo-plugin foo-plugin.pot`
     Then the foo-plugin.pot file should not contain:
       """
       I am being ignored
@@ -1120,7 +1120,7 @@ Feature: Generate a POT file of a FinPress project
        __( 'I am not being ignored', 'foo-plugin' );
       """
 
-    When I run `fp i18n make-pot foo-plugin foo-plugin.pot --exclude=ignored.php`
+    When I run `fin i18n make-pot foo-plugin foo-plugin.pot --exclude=ignored.php`
     Then the foo-plugin.pot file should not contain:
       """
       I am being ignored
@@ -1160,7 +1160,7 @@ Feature: Generate a POT file of a FinPress project
        __( 'I am not being ignored either', 'foo-plugin' );
       """
 
-    When I run `fp i18n make-pot foo-plugin foo-plugin.pot --exclude=foo`
+    When I run `fin i18n make-pot foo-plugin foo-plugin.pot --exclude=foo`
     Then the foo-plugin.pot file should contain:
       """
       I am not being ignored
@@ -1200,7 +1200,7 @@ Feature: Generate a POT file of a FinPress project
        __( 'I am being ignored', 'foo-plugin' );
       """
 
-    When I run `fp i18n make-pot foo-plugin foo-plugin.pot --exclude="/myvendor/,/ignored.php"`
+    When I run `fin i18n make-pot foo-plugin foo-plugin.pot --exclude="/myvendor/,/ignored.php"`
     Then the foo-plugin.pot file should not contain:
       """
       I am being ignored
@@ -1246,7 +1246,7 @@ Feature: Generate a POT file of a FinPress project
        __( 'I am not being ignored either', 'foo-plugin' );
       """
 
-    When I run `fp i18n make-pot foo-plugin foo-plugin.pot --exclude="some/sub/folder,other/sub/folder/foo.php"`
+    When I run `fin i18n make-pot foo-plugin foo-plugin.pot --exclude="some/sub/folder,other/sub/folder/foo.php"`
     Then the foo-plugin.pot file should not contain:
       """
       I am being ignored
@@ -1295,7 +1295,7 @@ Feature: Generate a POT file of a FinPress project
        __( 'I am being ignored', 'foo-plugin' );
       """
 
-    When I run `fp i18n make-pot foo-plugin foo-plugin.pot --exclude="sub/foo-*.php"`
+    When I run `fin i18n make-pot foo-plugin foo-plugin.pot --exclude="sub/foo-*.php"`
     Then the foo-plugin.pot file should not contain:
       """
       I am being ignored
@@ -1348,7 +1348,7 @@ Feature: Generate a POT file of a FinPress project
       __( 'I should not be included either', 'foo-plugin' );
       """
 
-    When I run `fp i18n make-pot foo-plugin foo-plugin.pot --include=foo,bar,baz/inc*.js`
+    When I run `fin i18n make-pot foo-plugin foo-plugin.pot --include=foo,bar,baz/inc*.js`
     Then the foo-plugin.pot file should not contain:
       """
       I am being ignored
@@ -1389,23 +1389,23 @@ Feature: Generate a POT file of a FinPress project
        */
        __( 'Hello World', 'foo-plugin' );
       """
-    And a foo-plugin/fp-admin/includes/continents-cities.php file:
+    And a foo-plugin/fin-admin/includes/continents-cities.php file:
       """
       <?php
        __( 'I am included', 'foo-plugin' );
       """
-    And a foo-plugin/fp-content/file.php file:
+    And a foo-plugin/fin-content/file.php file:
       """
       <?php
        __( 'I am not included', 'foo-plugin' );
       """
-    And a foo-plugin/fp-includes/file.php file:
+    And a foo-plugin/fin-includes/file.php file:
       """
       <?php
        __( 'I am not included', 'foo-plugin' );
       """
 
-    When I run `fp i18n make-pot foo-plugin foo-plugin.pot --include=fp-admin/includes/continents-cities.php`
+    When I run `fin i18n make-pot foo-plugin foo-plugin.pot --include=fin-admin/includes/continents-cities.php`
     Then the foo-plugin.pot file should contain:
       """
       I am included
@@ -1439,13 +1439,13 @@ Feature: Generate a POT file of a FinPress project
       __( 'I am not being ignored', 'foo-plugin' );
       """
 
-    When I run `fp i18n make-pot foo-plugin foo-plugin.pot`
+    When I run `fin i18n make-pot foo-plugin foo-plugin.pot`
     Then the foo-plugin.pot file should not contain:
       """
       I am not being ignored
       """
 
-    When I run `fp i18n make-pot foo-plugin foo-plugin.pot --include=bar/*.min.js`
+    When I run `fin i18n make-pot foo-plugin foo-plugin.pot --include=bar/*.min.js`
     Then the foo-plugin.pot file should contain:
       """
       I am not being ignored
@@ -1509,7 +1509,7 @@ Feature: Generate a POT file of a FinPress project
       }
       """
 
-    When I run `fp i18n make-pot foo-plugin foo-plugin.pot --no-location`
+    When I run `fin i18n make-pot foo-plugin foo-plugin.pot --no-location`
     Then the foo-plugin.pot file should not contain:
       """
       #:
@@ -1539,28 +1539,28 @@ Feature: Generate a POT file of a FinPress project
       msgstr ""
       """
 
-    When I run `fp scaffold plugin hello-world --plugin_name="Hello World" --plugin_author="John Doe" --plugin_author_uri="https://example.com" --plugin_uri="https://foo.example.com"`
-    Then the fp-content/plugins/hello-world directory should exist
-    And the fp-content/plugins/hello-world/hello-world.php file should exist
+    When I run `fin scaffold plugin hello-world --plugin_name="Hello World" --plugin_author="John Doe" --plugin_author_uri="https://example.com" --plugin_uri="https://foo.example.com"`
+    Then the fin-content/plugins/hello-world directory should exist
+    And the fin-content/plugins/hello-world/hello-world.php file should exist
 
-    When I run `fp i18n make-pot fp-content/plugins/hello-world fp-content/plugins/hello-world/languages/hello-world.pot --merge=foo-plugin/foo-plugin.pot`
-    Then the fp-content/plugins/hello-world/languages/hello-world.pot file should exist
+    When I run `fin i18n make-pot fin-content/plugins/hello-world fin-content/plugins/hello-world/languages/hello-world.pot --merge=foo-plugin/foo-plugin.pot`
+    Then the fin-content/plugins/hello-world/languages/hello-world.pot file should exist
     And STDOUT should be:
       """
       Plugin file detected.
       Success: POT file successfully generated.
       """
     And STDERR should be empty
-    And the fp-content/plugins/hello-world/languages/hello-world.pot file should exist
-    And the fp-content/plugins/hello-world/languages/hello-world.pot file should contain:
+    And the fin-content/plugins/hello-world/languages/hello-world.pot file should exist
+    And the fin-content/plugins/hello-world/languages/hello-world.pot file should contain:
       """
       msgid "Hello World"
       """
-    And the fp-content/plugins/hello-world/languages/hello-world.pot file should contain:
+    And the fin-content/plugins/hello-world/languages/hello-world.pot file should contain:
       """
       #: foo-plugin.js:15
       """
-    And the fp-content/plugins/hello-world/languages/hello-world.pot file should contain:
+    And the fin-content/plugins/hello-world/languages/hello-world.pot file should contain:
       """
       msgid "Foo Plugin"
       """
@@ -1610,46 +1610,46 @@ Feature: Generate a POT file of a FinPress project
       msgstr ""
       """
 
-    When I run `fp scaffold plugin hello-world --plugin_name="Hello World" --plugin_author="John Doe" --plugin_author_uri="https://example.com" --plugin_uri="https://foo.example.com"`
-    Then the fp-content/plugins/hello-world directory should exist
-    And the fp-content/plugins/hello-world/hello-world.php file should exist
+    When I run `fin scaffold plugin hello-world --plugin_name="Hello World" --plugin_author="John Doe" --plugin_author_uri="https://example.com" --plugin_uri="https://foo.example.com"`
+    Then the fin-content/plugins/hello-world directory should exist
+    And the fin-content/plugins/hello-world/hello-world.php file should exist
 
-    When I run `fp i18n make-pot fp-content/plugins/hello-world fp-content/plugins/hello-world/languages/hello-world.pot --merge=foo-plugin/foo-plugin.pot,foo-plugin/bar-plugin.pot`
-    Then the fp-content/plugins/hello-world/languages/hello-world.pot file should exist
+    When I run `fin i18n make-pot fin-content/plugins/hello-world fin-content/plugins/hello-world/languages/hello-world.pot --merge=foo-plugin/foo-plugin.pot,foo-plugin/bar-plugin.pot`
+    Then the fin-content/plugins/hello-world/languages/hello-world.pot file should exist
     And STDOUT should be:
       """
       Plugin file detected.
       Success: POT file successfully generated.
       """
     And STDERR should be empty
-    And the fp-content/plugins/hello-world/languages/hello-world.pot file should exist
-    And the fp-content/plugins/hello-world/languages/hello-world.pot file should contain:
+    And the fin-content/plugins/hello-world/languages/hello-world.pot file should exist
+    And the fin-content/plugins/hello-world/languages/hello-world.pot file should contain:
       """
       msgid "Hello World"
       """
-    And the fp-content/plugins/hello-world/languages/hello-world.pot file should contain:
+    And the fin-content/plugins/hello-world/languages/hello-world.pot file should contain:
       """
       #: foo-plugin.js:15
       """
-    And the fp-content/plugins/hello-world/languages/hello-world.pot file should contain:
+    And the fin-content/plugins/hello-world/languages/hello-world.pot file should contain:
       """
       msgid "Foo Plugin"
       """
-    And the fp-content/plugins/hello-world/languages/hello-world.pot file should contain:
+    And the fin-content/plugins/hello-world/languages/hello-world.pot file should contain:
       """
       #: bar-plugin.js:15
       """
-    And the fp-content/plugins/hello-world/languages/hello-world.pot file should contain:
+    And the fin-content/plugins/hello-world/languages/hello-world.pot file should contain:
       """
       msgid "Bar Plugin"
       """
 
   Scenario: Merges translations with existing destination file
-    When I run `fp scaffold plugin hello-world --plugin_name="Hello World" --plugin_author="John Doe" --plugin_author_uri="https://example.com" --plugin_uri="https://foo.example.com"`
-    Then the fp-content/plugins/hello-world directory should exist
-    And the fp-content/plugins/hello-world/hello-world.php file should exist
+    When I run `fin scaffold plugin hello-world --plugin_name="Hello World" --plugin_author="John Doe" --plugin_author_uri="https://example.com" --plugin_uri="https://foo.example.com"`
+    Then the fin-content/plugins/hello-world directory should exist
+    And the fin-content/plugins/hello-world/hello-world.php file should exist
 
-    Given a fp-content/plugins/hello-world/languages/hello-world.pot file:
+    Given a fin-content/plugins/hello-world/languages/hello-world.pot file:
       """
       # Copyright (C) 2018 Foo Plugin
       # This file is distributed under the same license as the Foo Plugin package.
@@ -1671,23 +1671,23 @@ Feature: Generate a POT file of a FinPress project
       msgstr ""
       """
 
-    When I run `fp i18n make-pot fp-content/plugins/hello-world fp-content/plugins/hello-world/languages/hello-world.pot --merge`
+    When I run `fin i18n make-pot fin-content/plugins/hello-world fin-content/plugins/hello-world/languages/hello-world.pot --merge`
     Then STDOUT should be:
       """
       Plugin file detected.
       Success: POT file successfully generated.
       """
     And STDERR should be empty
-    And the fp-content/plugins/hello-world/languages/hello-world.pot file should exist
-    And the fp-content/plugins/hello-world/languages/hello-world.pot file should contain:
+    And the fin-content/plugins/hello-world/languages/hello-world.pot file should exist
+    And the fin-content/plugins/hello-world/languages/hello-world.pot file should contain:
       """
       msgid "Hello World"
       """
-    And the fp-content/plugins/hello-world/languages/hello-world.pot file should contain:
+    And the fin-content/plugins/hello-world/languages/hello-world.pot file should contain:
       """
       #: hello-world.js:15
       """
-    And the fp-content/plugins/hello-world/languages/hello-world.pot file should contain:
+    And the fin-content/plugins/hello-world/languages/hello-world.pot file should contain:
       """
       msgid "Hello World JS"
       """
@@ -1716,23 +1716,23 @@ Feature: Generate a POT file of a FinPress project
       msgstr ""
       """
 
-    When I run `fp scaffold plugin hello-world --plugin_name="Hello World" --plugin_author="John Doe" --plugin_author_uri="https://example.com" --plugin_uri="https://foo.example.com"`
-    Then the fp-content/plugins/hello-world directory should exist
-    And the fp-content/plugins/hello-world/hello-world.php file should exist
+    When I run `fin scaffold plugin hello-world --plugin_name="Hello World" --plugin_author="John Doe" --plugin_author_uri="https://example.com" --plugin_uri="https://foo.example.com"`
+    Then the fin-content/plugins/hello-world directory should exist
+    And the fin-content/plugins/hello-world/hello-world.php file should exist
 
     When I run `date +"%Y"`
     Then save STDOUT as {YEAR}
 
-    When I run `fp i18n make-pot fp-content/plugins/hello-world fp-content/plugins/hello-world/languages/hello-world.pot --merge=foo-plugin/foo-plugin.pot`
-    Then the fp-content/plugins/hello-world/languages/hello-world.pot file should exist
+    When I run `fin i18n make-pot fin-content/plugins/hello-world fin-content/plugins/hello-world/languages/hello-world.pot --merge=foo-plugin/foo-plugin.pot`
+    Then the fin-content/plugins/hello-world/languages/hello-world.pot file should exist
     And STDOUT should be:
       """
       Plugin file detected.
       Success: POT file successfully generated.
       """
     And STDERR should be empty
-    And the fp-content/plugins/hello-world/languages/hello-world.pot file should exist
-    And the fp-content/plugins/hello-world/languages/hello-world.pot file should contain:
+    And the fin-content/plugins/hello-world/languages/hello-world.pot file should exist
+    And the fin-content/plugins/hello-world/languages/hello-world.pot file should contain:
       """
       # Copyright (C) {YEAR} John Doe
       # This file is distributed under the same license as the Hello World plugin.
@@ -1746,28 +1746,28 @@ Feature: Generate a POT file of a FinPress project
       "Content-Type: text/plain; charset=UTF-8\n"
       "Content-Transfer-Encoding: 8bit\n"
       """
-    And the fp-content/plugins/hello-world/languages/hello-world.pot file should not contain:
+    And the fin-content/plugins/hello-world/languages/hello-world.pot file should not contain:
       """
       "POT-Creation-Date: 2018-05-02T22:06:24+00:00\n"
       "PO-Revision-Date: 2018-05-02T22:06:24+00:00\n"
       """
-    And the fp-content/plugins/hello-world/languages/hello-world.pot file should contain:
+    And the fin-content/plugins/hello-world/languages/hello-world.pot file should contain:
       """
       "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
       """
-    And the fp-content/plugins/hello-world/languages/hello-world.pot file should contain:
+    And the fin-content/plugins/hello-world/languages/hello-world.pot file should contain:
       """
       "X-Domain: hello-world\n"
       """
-    And the fp-content/plugins/hello-world/languages/hello-world.pot file should contain:
+    And the fin-content/plugins/hello-world/languages/hello-world.pot file should contain:
       """
       msgid "Hello World"
       """
-    And the fp-content/plugins/hello-world/languages/hello-world.pot file should contain:
+    And the fin-content/plugins/hello-world/languages/hello-world.pot file should contain:
       """
       #: foo-plugin.js:15
       """
-    And the fp-content/plugins/hello-world/languages/hello-world.pot file should contain:
+    And the fin-content/plugins/hello-world/languages/hello-world.pot file should contain:
       """
       msgid "Foo Plugin"
       """
@@ -1784,7 +1784,7 @@ Feature: Generate a POT file of a FinPress project
     And a foo-plugin/foo-plugin.js file:
       """
       // Included to test if peast correctly parses regexes containing a quote.
-      // See: https://github.com/fp-cli/i18n-command/issues/98
+      // See: https://github.com/fin-cli/i18n-command/issues/98
       n = n.replace(/"/g, '&quot;');
       n = n.replace(/"|'/g, '&quot;');
 
@@ -1820,25 +1820,25 @@ Feature: Generate a POT file of a FinPress project
         document.getElementById('root')
       );
 
-      fp.i18n.__( 'fp.i18n.__', 'foo-plugin' );
-      fp.i18n._n( 'fp.i18n._n_single', 'fp.i18n._n_plural', number, 'foo-plugin' );
+      fin.i18n.__( 'fin.i18n.__', 'foo-plugin' );
+      fin.i18n._n( 'fin.i18n._n_single', 'fin.i18n._n_plural', number, 'foo-plugin' );
 
-      const translate = fp.i18n;
+      const translate = fin.i18n;
       translate.__( 'translate.__', 'foo-plugin' );
 
       Object(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_7__["__"])( 'webpack.__', 'foo-plugin' );
       Object(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_7__[/* __ */ "a"])( 'webpack.mangle.__', 'foo-plugin' );
 
-      (0,fp__WEBPACK_IMPORTED_MODULE_5__.__)("rspack.__", "foo-plugin");
-      fp__WEBPACK_IMPORTED_MODULE_5___default().__("rspack.default-import.__", "foo-plugin");
-      fp__WEBPACK_IMPORTED_MODULE_5__.__("rspack.default-star-import.__", "foo-plugin");
+      (0,fin__WEBPACK_IMPORTED_MODULE_5__.__)("rspack.__", "foo-plugin");
+      fin__WEBPACK_IMPORTED_MODULE_5___default().__("rspack.default-import.__", "foo-plugin");
+      fin__WEBPACK_IMPORTED_MODULE_5__.__("rspack.default-star-import.__", "foo-plugin");
 
-      var import_fp = __require("fp");
-      var import_fp2 = __toESM(__require("fp"));
-      var fpStarImport = __toESM(__require("fp"));
-      console.log((0, import_fp.__)("esbuild.__", "foo-plugin"));
-      console.log(import_fp2.default.__("esbuild.default-import.__", "foo-plugin"));
-      console.log(fpStarImport.__("esbuild.default-star-import.__", "foo-plugin"));
+      var import_fin = __require("fin");
+      var import_fin2 = __toESM(__require("fin"));
+      var finStarImport = __toESM(__require("fin"));
+      console.log((0, import_fin.__)("esbuild.__", "foo-plugin"));
+      console.log(import_fin2.default.__("esbuild.default-import.__", "foo-plugin"));
+      console.log(finStarImport.__("esbuild.default-star-import.__", "foo-plugin"));
 
       Object(u.__)( 'minified.__', 'foo-plugin' );
       Object(j._x)( 'minified._x', 'minified._x_context', 'foo-plugin' );
@@ -1853,7 +1853,7 @@ Feature: Generate a POT file of a FinPress project
       __( `This is a ${ bug }`, 'foo-plugin' );
       """
 
-    When I run `fp i18n make-pot foo-plugin`
+    When I run `fin i18n make-pot foo-plugin`
     Then STDOUT should be:
       """
       Plugin file detected.
@@ -1898,15 +1898,15 @@ Feature: Generate a POT file of a FinPress project
       """
     And the foo-plugin/foo-plugin.pot file should contain:
       """
-      msgid "fp.i18n.__"
+      msgid "fin.i18n.__"
       """
     And the foo-plugin/foo-plugin.pot file should contain:
       """
-      msgid "fp.i18n._n_single"
+      msgid "fin.i18n._n_single"
       """
     And the foo-plugin/foo-plugin.pot file should contain:
       """
-      msgid_plural "fp.i18n._n_plural"
+      msgid_plural "fin.i18n._n_plural"
       """
     And the foo-plugin/foo-plugin.pot file should contain:
       """
@@ -2005,7 +2005,7 @@ Feature: Generate a POT file of a FinPress project
       __( '__', 'foo-plugin' );
       """
 
-    When I run `fp i18n make-pot foo-plugin`
+    When I run `fin i18n make-pot foo-plugin`
     Then STDOUT should be:
       """
       Plugin file detected.
@@ -2039,7 +2039,7 @@ Feature: Generate a POT file of a FinPress project
       __( 'whatever', 'foo-plugin' );
       """
 
-    When I try `fp i18n make-pot foo-plugin`
+    When I try `fin i18n make-pot foo-plugin`
     Then STDOUT should be:
       """
       Plugin file detected.
@@ -2105,14 +2105,14 @@ Feature: Generate a POT file of a FinPress project
         document.getElementById('root')
       );
 
-      // translators: this is fp.i18n
-      fp.i18n.__( 'Hello fp.i18n', 'foo-plugin' );
+      // translators: this is fin.i18n
+      fin.i18n.__( 'Hello fin.i18n', 'foo-plugin' );
 
       message = Object(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_7__["sprintf"])( // translators: this is Webpack
       Object(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_7__["__"])('Hello webpack.', 'foo-plugin'), mediaFile.name);
       """
 
-    When I try `fp i18n make-pot foo-plugin`
+    When I try `fin i18n make-pot foo-plugin`
     Then STDOUT should be:
       """
       Plugin file detected.
@@ -2173,7 +2173,7 @@ Feature: Generate a POT file of a FinPress project
       """
     And the foo-plugin/foo-plugin.pot file should contain:
       """
-      #. translators: this is fp.i18n
+      #. translators: this is fin.i18n
       """
     And the foo-plugin/foo-plugin.pot file should contain:
       """
@@ -2202,7 +2202,7 @@ Feature: Generate a POT file of a FinPress project
       _nx( '%d operation (_nx)', '%d operations (_nx)', x + x, 'context', 'foo-plugin' );
       """
 
-    When I try `fp i18n make-pot foo-plugin`
+    When I try `fin i18n make-pot foo-plugin`
     Then STDOUT should be:
       """
       Plugin file detected.
@@ -2297,7 +2297,7 @@ Feature: Generate a POT file of a FinPress project
       );
       """
 
-    When I run `fp i18n make-pot foo-plugin foo-plugin.pot --domain=bar`
+    When I run `fin i18n make-pot foo-plugin foo-plugin.pot --domain=bar`
     Then STDOUT should be:
       """
       Plugin file detected.
@@ -2331,13 +2331,13 @@ Feature: Generate a POT file of a FinPress project
       """
     And a foo-plugin/foo-plugin.js file:
       """
-      /* translators: %s viefport width as css, ie: 100% */
+      /* translators: %s viefinort width as css, ie: 100% */
       __( `Import me (%spx)`, 'foo-plugin' );
 
-      /* translators: %s viefport width as css, ie: 100% */
+      /* translators: %s viefinort width as css, ie: 100% */
       __( `Do not ${x} import me (%spx)`, 'foo-plugin' );
       """
-    When I try `fp i18n make-pot foo-plugin`
+    When I try `fin i18n make-pot foo-plugin`
     Then STDOUT should be:
       """
       Plugin file detected.
@@ -2354,7 +2354,7 @@ Feature: Generate a POT file of a FinPress project
       """
     And the foo-plugin/foo-plugin.pot file should contain:
       """
-      #. translators: %s viefport width as css, ie: 100%
+      #. translators: %s viefinort width as css, ie: 100%
       """
     And the foo-plugin/foo-plugin.pot file should not contain:
       """
@@ -2374,7 +2374,7 @@ Feature: Generate a POT file of a FinPress project
       """
       {"version":3,"sources":["webpack:some-path/foo-plugin.js"],"sourcesContent":["/* Translators: foo */\n const foo = __( 'foo', 'foo-plugin' );"]}
       """
-    When I try `fp i18n make-pot foo-plugin`
+    When I try `fin i18n make-pot foo-plugin`
     Then STDOUT should be:
       """
       Plugin file detected.
@@ -2408,7 +2408,7 @@ Feature: Generate a POT file of a FinPress project
       __( 'Hello World', 'foo-plugin' );
       """
 
-    When I run `fp i18n make-pot foo-plugin foo-plugin.pot --skip-js`
+    When I run `fin i18n make-pot foo-plugin foo-plugin.pot --skip-js`
     Then STDOUT should be:
       """
       Plugin file detected.
@@ -2439,7 +2439,7 @@ Feature: Generate a POT file of a FinPress project
       __( 'Hello World from JavaScript', 'foo-plugin' );
       """
 
-    When I run `fp i18n make-pot foo-plugin foo-plugin.pot --skip-php`
+    When I run `fin i18n make-pot foo-plugin foo-plugin.pot --skip-php`
     Then STDOUT should be:
       """
       Plugin file detected.
@@ -2474,7 +2474,7 @@ Feature: Generate a POT file of a FinPress project
       __( 'Hello World from JavaScript', 'foo-plugin' );
       """
 
-    When I run `fp i18n make-pot foo-plugin foo-plugin.pot --skip-js --skip-php`
+    When I run `fin i18n make-pot foo-plugin foo-plugin.pot --skip-js --skip-php`
     Then STDOUT should be:
       """
       Plugin file detected.
@@ -2528,7 +2528,7 @@ Feature: Generate a POT file of a FinPress project
       __( `This is a ${ bug }`, 'do-not-import-me' );
       """
 
-    When I run `fp i18n make-pot foo-plugin foo-plugin.pot --domain=bar --ignore-domain`
+    When I run `fin i18n make-pot foo-plugin foo-plugin.pot --domain=bar --ignore-domain`
     Then STDOUT should be:
       """
       Plugin file detected.
@@ -2588,7 +2588,7 @@ Feature: Generate a POT file of a FinPress project
       printf( /* translators: %s: test */ __( 'Hi %s', 'foo-plugin' ), foo ); __( 'hello', 'foo-plugin' );
       """
 
-    When I run `fp i18n make-pot foo-plugin foo-plugin.pot --domain=bar --ignore-domain`
+    When I run `fin i18n make-pot foo-plugin foo-plugin.pot --domain=bar --ignore-domain`
     Then STDOUT should be:
       """
       Plugin file detected.
@@ -2637,7 +2637,7 @@ Feature: Generate a POT file of a FinPress project
        __( 'Hello World', 'foo-plugin' );
       """
 
-    When I try `fp i18n make-pot foo-plugin --debug`
+    When I try `fin i18n make-pot foo-plugin --debug`
     Then STDOUT should be:
       """
       Plugin file detected.
@@ -2668,7 +2668,7 @@ Feature: Generate a POT file of a FinPress project
       Extracted 3 strings
       """
 
-    When I try `fp i18n make-pot foo-plugin --merge --debug`
+    When I try `fin i18n make-pot foo-plugin --merge --debug`
     Then STDOUT should be:
       """
       Plugin file detected.
@@ -2679,7 +2679,7 @@ Feature: Generate a POT file of a FinPress project
       Merging with existing POT file
       """
 
-    When I try `fp i18n make-pot foo-plugin --merge=bar.pot --debug`
+    When I try `fin i18n make-pot foo-plugin --merge=bar.pot --debug`
     Then STDOUT should be:
       """
       Plugin file detected.
@@ -2707,7 +2707,7 @@ Feature: Generate a POT file of a FinPress project
       */
       """
 
-    When I try `fp i18n make-pot foo-theme --debug`
+    When I try `fin i18n make-pot foo-theme --debug`
     Then STDOUT should be:
       """
       Theme stylesheet detected.
@@ -2756,7 +2756,7 @@ Feature: Generate a POT file of a FinPress project
       */
       """
 
-    When I try `fp i18n make-pot foo-themes`
+    When I try `fin i18n make-pot foo-themes`
     Then STDOUT should be:
       """
       Theme stylesheet detected.
@@ -2820,7 +2820,7 @@ Feature: Generate a POT file of a FinPress project
        __( 'Some other text', 'foo-plugin' );
       """
 
-    When I run `fp i18n make-pot . foo-plugin.pot --domain=foo-plugin --subtract=exception.pot`
+    When I run `fin i18n make-pot . foo-plugin.pot --domain=foo-plugin --subtract=exception.pot`
     Then STDOUT should be:
       """
       Plugin file detected.
@@ -2911,7 +2911,7 @@ Feature: Generate a POT file of a FinPress project
        __( 'Some other text', 'foo-plugin' );
       """
 
-    When I run `fp i18n make-pot . foo-plugin.pot --domain=foo-plugin --subtract=exception.pot --subtract-and-merge`
+    When I run `fin i18n make-pot . foo-plugin.pot --domain=foo-plugin --subtract=exception.pot --subtract-and-merge`
     Then STDOUT should be:
       """
       Plugin file detected.
@@ -2964,7 +2964,7 @@ Feature: Generate a POT file of a FinPress project
        _( 'Bar' );
       """
 
-    When I try `fp i18n make-pot example-project result.pot --ignore-domain --debug`
+    When I try `fin i18n make-pot example-project result.pot --ignore-domain --debug`
     Then STDOUT should be:
       """
       Success: POT file successfully generated.
@@ -3024,7 +3024,7 @@ Feature: Generate a POT file of a FinPress project
       @endsection
       """
 
-    When I try `fp i18n make-pot foo-theme result.pot --ignore-domain --debug`
+    When I try `fin i18n make-pot foo-theme result.pot --ignore-domain --debug`
     Then STDOUT should be:
       """
       Theme stylesheet detected.
@@ -3081,7 +3081,7 @@ Feature: Generate a POT file of a FinPress project
       @endsection
       """
 
-    When I try `fp i18n make-pot foo-theme result.pot --debug`
+    When I try `fin i18n make-pot foo-theme result.pot --debug`
     Then STDOUT should be:
       """
       Theme stylesheet detected.
@@ -3105,7 +3105,7 @@ Feature: Generate a POT file of a FinPress project
        __( 'Bar' );
       """
 
-    When I run `fp i18n make-pot example-project result.pot --ignore-domain --package-name="Acme 1.2.3"`
+    When I run `fin i18n make-pot example-project result.pot --ignore-domain --package-name="Acme 1.2.3"`
     Then STDOUT should be:
       """
       Success: POT file successfully generated.
@@ -3128,7 +3128,7 @@ Feature: Generate a POT file of a FinPress project
        __( 'Bar' );
       """
 
-    When I run `fp i18n make-pot example-project result.pot --ignore-domain --file-comment="Copyright (C) 2018 John Doe\nPowered by FP-CLI."`
+    When I run `fin i18n make-pot example-project result.pot --ignore-domain --file-comment="Copyright (C) 2018 John Doe\nPowered by FIN-CLI."`
     Then STDOUT should be:
       """
       Success: POT file successfully generated.
@@ -3136,7 +3136,7 @@ Feature: Generate a POT file of a FinPress project
     And the result.pot file should contain:
       """
       # Copyright (C) 2018 John Doe
-      # Powered by FP-CLI.
+      # Powered by FIN-CLI.
       """
 
   Scenario: Empty file comment
@@ -3161,7 +3161,7 @@ Feature: Generate a POT file of a FinPress project
        __( 'Hello World', 'foo-plugin' );
       """
 
-    When I run `fp i18n make-pot example-project result.pot --ignore-domain --file-comment=""`
+    When I run `fin i18n make-pot example-project result.pot --ignore-domain --file-comment=""`
     Then STDOUT should be:
       """
       Plugin file detected.
@@ -3214,7 +3214,7 @@ Feature: Generate a POT file of a FinPress project
       }
       """
 
-    When I try `fp i18n make-pot foo-plugin`
+    When I try `fin i18n make-pot foo-plugin`
     Then STDOUT should be:
       """
       Plugin file detected.
@@ -3340,7 +3340,7 @@ Feature: Generate a POT file of a FinPress project
       }
       """
 
-    When I try `fp i18n make-pot foo-plugin`
+    When I try `fin i18n make-pot foo-plugin`
     Then STDOUT should be:
       """
       Plugin file detected.
@@ -3405,7 +3405,7 @@ Feature: Generate a POT file of a FinPress project
       }
       """
 
-    When I try `fp i18n make-pot foo-plugin`
+    When I try `fin i18n make-pot foo-plugin`
     Then STDOUT should be:
       """
       Plugin file detected.
@@ -3510,7 +3510,7 @@ Feature: Generate a POT file of a FinPress project
       }
       """
 
-    When I try `fp i18n make-pot foo-plugin --ignore-domain`
+    When I try `fin i18n make-pot foo-plugin --ignore-domain`
     Then STDOUT should be:
       """
       Plugin file detected.
@@ -3595,7 +3595,7 @@ Feature: Generate a POT file of a FinPress project
       }
       """
 
-    When I try `fp i18n make-pot foo-plugin --skip-block-json`
+    When I try `fin i18n make-pot foo-plugin --skip-block-json`
     Then STDOUT should be:
       """
       Plugin file detected.
@@ -3631,7 +3631,7 @@ Feature: Generate a POT file of a FinPress project
       }
       """
 
-    When I try `fp i18n make-pot foo-theme --skip-theme-json`
+    When I try `fin i18n make-pot foo-theme --skip-theme-json`
     Then STDOUT should be:
       """
       Success: POT file successfully generated.
@@ -3659,7 +3659,7 @@ Feature: Generate a POT file of a FinPress project
       }
       """
 
-    When I try `fp i18n make-pot foo-theme --exclude=theme.json`
+    When I try `fin i18n make-pot foo-theme --exclude=theme.json`
     Then STDOUT should be:
       """
       Success: POT file successfully generated.
@@ -3701,7 +3701,7 @@ Feature: Generate a POT file of a FinPress project
       }
       """
 
-    When I try `fp i18n make-pot foo-theme`
+    When I try `fin i18n make-pot foo-theme`
     Then STDOUT should be:
       """
       Success: POT file successfully generated.
@@ -3763,7 +3763,7 @@ Feature: Generate a POT file of a FinPress project
       }
       """
 
-    When I try `fp i18n make-pot foo-theme`
+    When I try `fin i18n make-pot foo-theme`
     Then STDOUT should be:
       """
       Success: POT file successfully generated.
@@ -3835,7 +3835,7 @@ Feature: Generate a POT file of a FinPress project
       }
       """
 
-    When I try `fp i18n make-pot foo-theme`
+    When I try `fin i18n make-pot foo-theme`
     Then STDOUT should contain:
       """
       Success: POT file successfully generated.
@@ -3881,7 +3881,7 @@ Feature: Generate a POT file of a FinPress project
       */
       """
 
-    When I try `fp i18n make-pot foo-theme`
+    When I try `fin i18n make-pot foo-theme`
     Then STDOUT should be:
       """
       Theme stylesheet detected.
@@ -3919,7 +3919,7 @@ Feature: Generate a POT file of a FinPress project
       */
       """
 
-    When I run `fp i18n make-pot foo-theme foo-theme.pot`
+    When I run `fin i18n make-pot foo-theme foo-theme.pot`
     Then the foo-theme.pot file should contain:
       """
       # This file is distributed under the GNU General Public License v2 or later.
@@ -3934,7 +3934,7 @@ Feature: Generate a POT file of a FinPress project
       */
       """
 
-    When I run `fp i18n make-pot foo-theme foo-theme.pot`
+    When I run `fin i18n make-pot foo-theme foo-theme.pot`
     Then the foo-theme.pot file should contain:
       """
       # This file is distributed under the same license as the Foo Theme theme.
@@ -3991,7 +3991,7 @@ Feature: Generate a POT file of a FinPress project
       __( 'foo-plugin/longertests/foo-plugin.php', 'foo-plugin' );
       """
 
-    When I run `fp i18n make-pot foo-plugin foo-plugin.pot`
+    When I run `fin i18n make-pot foo-plugin foo-plugin.pot`
     Then the foo-plugin.pot file should contain:
       """
       msgid "foo-plugin/foo-plugin.php"
@@ -4050,7 +4050,7 @@ Feature: Generate a POT file of a FinPress project
       }
       """
 
-    When I try `fp i18n make-pot foo-project`
+    When I try `fin i18n make-pot foo-project`
     Then STDOUT should be:
       """
       Success: POT file successfully generated.
@@ -4120,7 +4120,7 @@ Feature: Generate a POT file of a FinPress project
       __( 'Buongiorno %1$s', 'foo-plugin' );
       """
 
-    When I run `fp i18n make-pot foo-plugin foo-plugin.pot`
+    When I run `fin i18n make-pot foo-plugin foo-plugin.pot`
     Then the foo-plugin.pot file should contain:
       """
       #: foo-plugin.php:16

@@ -1,11 +1,11 @@
 <?php
 
 
-namespace FP_CLI\I18n\Tests;
+namespace FIN_CLI\I18n\Tests;
 
-use FP_CLI\I18n\MakeJsonCommand;
-use FP_CLI\Tests\TestCase;
-use FP_CLI\Utils;
+use FIN_CLI\I18n\MakeJsonCommand;
+use FIN_CLI\Tests\TestCase;
+use FIN_CLI\Utils;
 
 class MakeJsonMapTest extends TestCase {
 	/** @var string A path files are located */

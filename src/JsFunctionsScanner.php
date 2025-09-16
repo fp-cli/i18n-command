@@ -1,6 +1,6 @@
 <?php
 
-namespace FP_CLI\I18n;
+namespace FIN_CLI\I18n;
 
 use Gettext\Utils\JsFunctionsScanner as GettextJsFunctionsScanner;
 use Gettext\Utils\ParsedComment;
@@ -279,12 +279,12 @@ final class JsFunctionsScanner extends GettextJsFunctionsScanner {
 		}
 
 		// If the callee is a member expression resolve it to the property.
-		// For example: fp.i18n.__( "translation" ) or u.__( "translation" ).
+		// For example: fin.i18n.__( "translation" ) or u.__( "translation" ).
 		if (
 			'MemberExpression' === $callee->getType() &&
 			'Identifier' === $callee->getProperty()->getType()
 		) {
-			// Make sure to unpack fp.i18n which is a nested MemberExpression.
+			// Make sure to unpack fin.i18n which is a nested MemberExpression.
 			$comments = 'MemberExpression' === $callee->getObject()->getType()
 				? $callee->getObject()->getObject()->getLeadingComments()
 				: $callee->getObject()->getLeadingComments();

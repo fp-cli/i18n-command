@@ -1,11 +1,11 @@
 <?php
 
-namespace FP_CLI\I18n;
+namespace FIN_CLI\I18n;
 
 use Gettext\Extractors\JsCode;
 use Gettext\Translations;
 use Peast\Syntax\Exception as PeastException;
-use FP_CLI;
+use FIN_CLI;
 
 final class MapCodeExtractor extends JsCode {
 	use IterableCodeExtractor;
@@ -41,14 +41,14 @@ final class MapCodeExtractor extends JsCode {
 
 			$text = implode( "\n", $map_object->sourcesContent );
 
-			FP_CLI::debug( "Parsing file {$options['file']}.map", 'make-pot' );
+			FIN_CLI::debug( "Parsing file {$options['file']}.map", 'make-pot' );
 
 			$functions = new JsFunctionsScanner( $text );
 
 			$functions->enableCommentsExtraction( $options['extractComments'] );
 			$functions->saveGettextFunctions( $translations, $options );
 		} catch ( PeastException $e ) {
-			FP_CLI::debug(
+			FIN_CLI::debug(
 				sprintf(
 					'Could not parse file %1$s.map: %2$s (line %3$d, column %4$d in the concatenated sourcesContent)',
 					$options['file'],

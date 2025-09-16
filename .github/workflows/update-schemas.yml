@@ -28,8 +28,8 @@ jobs:
 
     - name: Configure git user
       run: |
-        git config --global user.email "info@fp-cli.org"
-        git config --global user.name "fp-make-coffee"
+        git config --global user.email "info@fin-cli.org"
+        git config --global user.name "fin-make-coffee"
 
     - name: Check if remote branch exists
       run: echo "REMOTE_BRANCH_EXISTS=$([[ -z $(git ls-remote --heads origin update-schemas) ]] && echo "0" || echo "1")" >> $GITHUB_ENV
@@ -48,8 +48,8 @@ jobs:
 
     - name: Download latest schema files
       run: |
-        curl -s https://develop.svn.finpress.org/trunk/src/fp-includes/theme-i18n.json -o assets/theme-i18n.json
-        curl -s https://develop.svn.finpress.org/trunk/src/fp-includes/block-i18n.json -o assets/block-i18n.json
+        curl -s https://develop.svn.finpress.org/trunk/src/fin-includes/theme-i18n.json -o assets/theme-i18n.json
+        curl -s https://develop.svn.finpress.org/trunk/src/fin-includes/block-i18n.json -o assets/block-i18n.json
 
     - name: Check if there are changes
       run: echo "CHANGES_DETECTED=$([[ -z $(git status --porcelain) ]] && echo "0" || echo "1")" >> $GITHUB_ENV

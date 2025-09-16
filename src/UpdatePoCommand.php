@@ -1,6 +1,6 @@
 <?php
 
-namespace FP_CLI\I18n;
+namespace FIN_CLI\I18n;
 
 use DirectoryIterator;
 use Gettext\Extractors\Po;
@@ -8,11 +8,11 @@ use Gettext\Merge;
 use Gettext\Translations;
 use IteratorIterator;
 use SplFileInfo;
-use FP_CLI;
-use FP_CLI\Utils;
-use FP_CLI_Command;
+use FIN_CLI;
+use FIN_CLI\Utils;
+use FIN_CLI_Command;
 
-class UpdatePoCommand extends FP_CLI_Command {
+class UpdatePoCommand extends FIN_CLI_Command {
 	/**
 	 * Update PO files from a POT file.
 	 *
@@ -30,25 +30,25 @@ class UpdatePoCommand extends FP_CLI_Command {
 	 * ## EXAMPLES
 	 *
 	 *     # Update all PO files from a POT file in the current directory.
-	 *     $ fp i18n update-po example-plugin.pot
+	 *     $ fin i18n update-po example-plugin.pot
 	 *     Success: Updated 3 files.
 	 *
 	 *     # Update a PO file from a POT file.
-	 *     $ fp i18n update-po example-plugin.pot example-plugin-de_DE.po
+	 *     $ fin i18n update-po example-plugin.pot example-plugin-de_DE.po
 	 *     Success: Updated 1 file.
 	 *
 	 *     # Update all PO files in a given directory from a POT file.
-	 *     $ fp i18n update-po example-plugin.pot languages
+	 *     $ fin i18n update-po example-plugin.pot languages
 	 *     Success: Updated 2 files.
 	 *
-	 * @when before_fp_load
+	 * @when before_fin_load
 	 *
-	 * @throws FP_CLI\ExitException
+	 * @throws FIN_CLI\ExitException
 	 */
 	public function __invoke( $args, $assoc_args ) {
 		$source = realpath( $args[0] );
 		if ( ! $source || ! is_file( $source ) ) {
-			FP_CLI::error( 'Source file does not exist.' );
+			FIN_CLI::error( 'Source file does not exist.' );
 		}
 
 		$destination = dirname( $source );
@@ -58,7 +58,7 @@ class UpdatePoCommand extends FP_CLI_Command {
 		}
 
 		if ( ! file_exists( $destination ) ) {
-			FP_CLI::error( 'Destination file/folder does not exist.' );
+			FIN_CLI::error( 'Destination file/folder does not exist.' );
 		}
 
 		if ( is_file( $destination ) ) {
@@ -77,7 +77,7 @@ class UpdatePoCommand extends FP_CLI_Command {
 			}
 
 			if ( ! $file->isFile() || ! $file->isReadable() ) {
-				FP_CLI::warning( sprintf( 'Could not read file %s', $file->getFilename() ) );
+				FIN_CLI::warning( sprintf( 'Could not read file %s', $file->getFilename() ) );
 				continue;
 			}
 
@@ -88,13 +88,13 @@ class UpdatePoCommand extends FP_CLI_Command {
 			);
 
 			if ( ! $po_translations->toPoFile( $file->getPathname() ) ) {
-				FP_CLI::warning( sprintf( 'Could not update file %s', $file->getPathname() ) );
+				FIN_CLI::warning( sprintf( 'Could not update file %s', $file->getPathname() ) );
 				continue;
 			}
 
 			++$result_count;
 		}
 
-		FP_CLI::success( sprintf( 'Updated %d %s.', $result_count, Utils\pluralize( 'file', $result_count ) ) );
+		FIN_CLI::success( sprintf( 'Updated %d %s.', $result_count, Utils\pluralize( 'file', $result_count ) ) );
 	}
 }

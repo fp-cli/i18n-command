@@ -1,11 +1,11 @@
 <?php
 
-namespace FP_CLI\I18n\Tests;
+namespace FIN_CLI\I18n\Tests;
 
 use Gettext\Translation;
-use FP_CLI\I18n\PotGenerator;
+use FIN_CLI\I18n\PotGenerator;
 use Gettext\Translations;
-use FP_CLI\Tests\TestCase;
+use FIN_CLI\Tests\TestCase;
 
 class PotGeneratorTest extends TestCase {
 	public function test_adds_correct_amount_of_plural_strings() {

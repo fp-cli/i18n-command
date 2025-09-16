@@ -1,6 +1,6 @@
 <?php
 
-namespace FP_CLI\I18n;
+namespace FIN_CLI\I18n;
 
 use Gettext\Generators\PhpArray;
 use Gettext\Translation;

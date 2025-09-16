@@ -4,7 +4,7 @@ Feature: Generate PHP files from PO files
     Given an empty directory
 
   Scenario: Bail for invalid source directories
-    When I try `fp i18n make-php foo`
+    When I try `fin i18n make-php foo`
     Then STDERR should contain:
       """
       Error: Source file or directory does not exist.
@@ -37,7 +37,7 @@ Feature: Generate PHP files from PO files
       msgstr "Foo Plugin"
       """
 
-    When I run `fp i18n make-php foo-plugin`
+    When I run `fin i18n make-php foo-plugin`
     Then STDOUT should contain:
       """
       Success: Created 1 file.
@@ -71,7 +71,7 @@ Feature: Generate PHP files from PO files
       msgstr "Foo Plugin"
       """
 
-    When I run `fp i18n make-php foo-plugin result`
+    When I run `fin i18n make-php foo-plugin result`
     Then STDOUT should contain:
       """
       Success: Created 1 file.
@@ -102,49 +102,49 @@ Feature: Generate PHP files from PO files
       #. translators: Translate this to the correct language tag for your locale, see
       #. https://www.w3.org/International/articles/language-tags/ for reference. Do
       #. not translate into your own language.
-      #: fp-includes/general-template.php:716
+      #: fin-includes/general-template.php:716
       msgid "html_lang_attribute"
       msgstr "de-DE"
 
       #. translators: 'rtl' or 'ltr'. This sets the text direction for FinPress.
-      #: fp-includes/class-fp-locale.php:223
+      #: fin-includes/class-fin-locale.php:223
       msgctxt "text direction"
       msgid "ltr"
       msgstr "ltr"
 
       #. translators: $dec_point argument for https://secure.php.net/number_format,
       #. default is .
-      #: fp-includes/class-fp-locale.php:215
+      #: fin-includes/class-fin-locale.php:215
       msgid "number_format_decimal_point"
       msgstr ","
 
       #. translators: $thousands_sep argument for
       #. https://secure.php.net/number_format, default is ,
-      #: fp-includes/class-fp-locale.php:202
+      #: fin-includes/class-fin-locale.php:202
       msgid "number_format_thousands_sep"
       msgstr "."
 
       #. translators: %s: Plugin name and version
-      #: fp-includes/script-loader.php:620
+      #: fin-includes/script-loader.php:620
       msgid "Update %s now"
       msgstr "Jetzt %s aktualisieren"
 
       #. translators: Privacy data request subject. 1: Site name, 2: Name of the action
-      #: fp-includes/user.php:3445
+      #: fin-includes/user.php:3445
       msgid "[%1$s] Confirm Action: %2$s"
       msgstr "[%1$s] Aktion bestätigen: %2$s"
 
       #. translators: %s: Site name.
-      #: fp-includes/user.php:3175
+      #: fin-includes/user.php:3175
       msgid "[%s] Erasure Request Fulfilled"
       msgstr "[%s] Löschauftrag ausgeführt"
 
-      #: fp-admin/includes/file.php:2415
+      #: fin-admin/includes/file.php:2415
       msgid "[%s] Personal Data Export"
       msgstr "[%s] Export personenbezogener Daten"
       """
 
-    When I run `fp i18n make-php foo-plugin`
+    When I run `fin i18n make-php foo-plugin`
     Then STDOUT should contain:
       """
       Success: Created 1 file.
@@ -194,7 +194,7 @@ Feature: Generate PHP files from PO files
       msgstr[1] "Sie haben %d neue Nachrichten"
       """
 
-    When I run `fp i18n make-php foo-plugin`
+    When I run `fin i18n make-php foo-plugin`
     Then STDOUT should contain:
       """
       Success: Created 1 file.
@@ -241,7 +241,7 @@ Feature: Generate PHP files from PO files
       msgstr[1] ""
       """
 
-    When I run `fp i18n make-php foo-plugin`
+    When I run `fin i18n make-php foo-plugin`
     Then STDOUT should contain:
       """
       Success: Created 1 file.

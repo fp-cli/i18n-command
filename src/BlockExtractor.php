@@ -1,9 +1,9 @@
 <?php
 
-namespace FP_CLI\I18n;
+namespace FIN_CLI\I18n;
 
 use Gettext\Translations;
-use FP_CLI;
+use FIN_CLI;
 
 final class BlockExtractor extends JsonSchemaExtractor {
 	/**
@@ -11,12 +11,12 @@ final class BlockExtractor extends JsonSchemaExtractor {
 	 */
 	public static function fromString( $text, Translations $translations, array $options = [] ) {
 		$file = $options['file'];
-		FP_CLI::debug( "Parsing file $file", 'make-pot' );
+		FIN_CLI::debug( "Parsing file $file", 'make-pot' );
 
 		$json = json_decode( $text, true );
 
 		if ( null === $json ) {
-			FP_CLI::debug(
+			FIN_CLI::debug(
 				sprintf(
 					'Could not parse file %1$s: error code %2$s',
 					$file,

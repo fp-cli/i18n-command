@@ -1,10 +1,10 @@
 <?php
 
-namespace FP_CLI\I18n\Tests;
+namespace FIN_CLI\I18n\Tests;
 
 use PHPUnit\Framework\Attributes\DataProvider;
-use FP_CLI\Tests\TestCase;
-use FP_CLI\Utils;
+use FIN_CLI\Tests\TestCase;
+use FIN_CLI\Utils;
 
 require_once __DIR__ . '/includes/TestIterableCodeExtractor.php';
 

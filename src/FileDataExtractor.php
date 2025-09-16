@@ -1,6 +1,6 @@
 <?php
 
-namespace FP_CLI\I18n;
+namespace FIN_CLI\I18n;
 
 class FileDataExtractor {
 	/**
@@ -22,13 +22,13 @@ class FileDataExtractor {
 	 */
 	public static function get_file_data( $file, $headers ) {
 		// We don't need to write to the file, so just open for reading.
-		$fp = fopen( $file, 'rb' );
+		$fin = fopen( $file, 'rb' );
 
 		// Pull only the first 8kiB of the file in.
-		$file_data = fread( $fp, 8192 );
+		$file_data = fread( $fin, 8192 );
 
 		// PHP will close file handle, but we are good citizens.
-		fclose( $fp );
+		fclose( $fin );
 
 		// Make sure we catch CR-only line endings.
 		$file_data = str_replace( "\r", "\n", $file_data );
@@ -57,7 +57,7 @@ class FileDataExtractor {
 	}
 
 	/**
-	 * Strip close comment and close php tags from file headers used by FP.
+	 * Strip close comment and close php tags from file headers used by FIN.
 	 *
 	 * @see _cleanup_header_comment()
 	 *

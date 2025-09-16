@@ -4,7 +4,7 @@ Feature: Update existing PO files from a POT file
     Given an empty directory
 
   Scenario: Bail for invalid source file
-    When I try `fp i18n update-po bar/baz.pot`
+    When I try `fin i18n update-po bar/baz.pot`
     Then STDERR should contain:
       """
       Error: Source file does not exist.
@@ -35,7 +35,7 @@ Feature: Update existing PO files from a POT file
       msgstr ""
       """
 
-    When I run `fp i18n update-po foo-plugin/foo-plugin.pot`
+    When I run `fin i18n update-po foo-plugin/foo-plugin.pot`
     Then STDOUT should be:
       """
       Success: Updated 0 files.
@@ -105,7 +105,7 @@ Feature: Update existing PO files from a POT file
       msgstr[1] "Sie haben %d neue Nachrichten"
       """
 
-    When I run `fp i18n update-po foo-plugin/foo-plugin.pot`
+    When I run `fin i18n update-po foo-plugin/foo-plugin.pot`
     Then STDOUT should be:
       """
       Success: Updated 1 file.
@@ -218,7 +218,7 @@ Feature: Update existing PO files from a POT file
       msgstr "Some translated string"
       """
 
-    When I run `fp i18n update-po foo-plugin/foo-plugin.pot foo-plugin/foo-plugin-de_DE.po`
+    When I run `fin i18n update-po foo-plugin/foo-plugin.pot foo-plugin/foo-plugin-de_DE.po`
     Then STDOUT should be:
       """
       Success: Updated 1 file.
@@ -322,7 +322,7 @@ Feature: Update existing PO files from a POT file
       msgstr "Some translated string"
       """
 
-    When I run `fp i18n update-po source/foo-plugin.pot target`
+    When I run `fin i18n update-po source/foo-plugin.pot target`
     Then STDOUT should be:
       """
       Success: Updated 2 files.
@@ -382,7 +382,7 @@ Feature: Update existing PO files from a POT file
       msgid "You have %d new message"
       msgid_plural "You have %d new messages"
       """
-    When I try `fp i18n update-po foo-plugin/foo-plugin.pot foo-plugin/test`
+    When I try `fin i18n update-po foo-plugin/foo-plugin.pot foo-plugin/test`
     Then STDERR should contain:
       """
       Error: Destination file/folder does not exist.
@@ -445,7 +445,7 @@ Feature: Update existing PO files from a POT file
       """
       """
 
-    When I run `fp i18n update-po foo-plugin/foo-plugin.pot foo-plugin/foo-plugin-de_DE.po`
+    When I run `fin i18n update-po foo-plugin/foo-plugin.pot foo-plugin/foo-plugin-de_DE.po`
     Then STDOUT should be:
       """
       Success: Updated 1 file.
